@@ -38,6 +38,7 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.WideNavigationRailDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
@@ -65,6 +66,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -106,6 +108,7 @@ import mihon.presentation.core.util.isTabletUi
 import soup.compose.material.motion.animation.materialFadeThroughIn
 import soup.compose.material.motion.animation.materialFadeThroughOut
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.material.LocalFloatingNavigationBarHeight
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
@@ -189,10 +192,12 @@ fun HomeScreen() {
     val navigator = LocalNavigator.current
     val resultEventBus = LocalResultEventBus.current
     val tabletUi = isTabletUi()
-    val navigationSuiteType = if (tabletUi) {
-        NavigationSuiteType.NavigationRail
-    } else {
-        NavigationSuiteType.NavigationBar
+    // Tablet UI can be turned on for phones too, where the wide rail would take most of the screen
+    val wideRail = tabletUi && LocalExpressiveUi.current && LocalWindowInfo.current.containerDpSize.width >= 840.dp
+    val navigationSuiteType = when {
+        wideRail -> NavigationSuiteType.WideNavigationRailExpanded
+        tabletUi -> NavigationSuiteType.NavigationRail
+        else -> NavigationSuiteType.NavigationBar
     }
     val context = LocalContext.current
     val floatingNavigationBar by remember { context.appGraph.uiPreferences.floatingNavigationBar }.collectAsState()
@@ -226,10 +231,22 @@ fun HomeScreen() {
             navigationSuiteColors = NavigationSuiteDefaults.colors(
                 navigationRailContainerColor = MaterialTheme.colorScheme
                     .surfaceColorAtElevation(3.dp),
+                wideNavigationRailColors = WideNavigationRailDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
             ),
-            navigationItemVerticalArrangement = Arrangement.Center,
+            navigationItemVerticalArrangement = if (wideRail) Arrangement.Top else Arrangement.Center,
             navigationItems = {
                 TABS.fastForEach { NavigationSuiteItem(it, tabNavigator, navigationSuiteType) }
+            },
+            primaryActionContent = {
+                if (wideRail) {
+                    Text(
+                        text = stringResource(MR.strings.app_name),
+                        modifier = Modifier.padding(start = 36.dp, bottom = 16.dp),
+                        style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold),
+                    )
+                }
             },
         ) {
             HomeContent(tabNavigator)
