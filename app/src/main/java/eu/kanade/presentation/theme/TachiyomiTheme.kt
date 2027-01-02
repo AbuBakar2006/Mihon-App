@@ -13,11 +13,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
 import eu.kanade.domain.ui.model.AppDesign
 import eu.kanade.domain.ui.model.AppTheme
 import eu.kanade.presentation.theme.colorscheme.AmoledSurfaceContainer
@@ -135,18 +135,25 @@ internal fun ColorScheme.withVisibleContainers(): ColorScheme {
     }
 
     val cardColor = if (contrast(surfaceContainer, background) < MinCardContrast) {
-        onSurface.copy(alpha = 0.03f).compositeOver(surfaceContainer)
+        surfaceContainer.mixedWith(onSurface, 0.03f)
     } else {
         surfaceContainer
     }
-    val buttonColor = onSurface.copy(alpha = 0.025f).compositeOver(cardColor)
-    val tabColor = onSurface.copy(alpha = 0.05f).compositeOver(cardColor)
+    val buttonColor = cardColor.mixedWith(onSurface, 0.025f)
+    val tabColor = cardColor.mixedWith(onSurface, 0.05f)
     return copy(
         surfaceContainer = cardColor,
         surfaceContainerHigh = maxOf(surfaceContainerHigh, buttonColor, compareBy { contrast(it, background) }),
         surfaceContainerHighest = maxOf(surfaceContainerHighest, tabColor, compareBy { contrast(it, background) }),
     )
 }
+
+// An alpha has too few steps for amounts this small
+private fun Color.mixedWith(other: Color, amount: Float) = Color(
+    red = lerp(red, other.red, amount),
+    green = lerp(green, other.green, amount),
+    blue = lerp(blue, other.blue, amount),
+)
 
 private fun contrast(first: Color, second: Color): Float {
     val luminances = listOf(first.luminance(), second.luminance())
