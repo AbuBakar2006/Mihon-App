@@ -1,6 +1,7 @@
 package eu.kanade.presentation.browse
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -59,6 +60,7 @@ import mihon.core.navigation.LocalNavigator
 import mihon.domain.extension.model.ExtensionStore
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Close
+import mihon.icons.materialsymbols.rounded.ContentCopy
 import mihon.icons.materialsymbols.rounded.Download
 import mihon.icons.materialsymbols.rounded.Info
 import mihon.icons.materialsymbols.rounded.Public
@@ -68,6 +70,7 @@ import mihon.icons.materialsymbols.rounded.VerifiedUser
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.DialogConfirmButton
 import tachiyomi.presentation.core.components.material.DialogDismissButton
@@ -592,6 +595,14 @@ private fun ExtensionNotLoadedDialog(
                 if (reason is Extension.NotLoaded.Reason.Failed) {
                     Text(
                         text = reason.message,
+                        modifier = if (LocalExpressiveUi.current) {
+                            Modifier
+                                .fillMaxWidth()
+                                .background(MaterialTheme.colorScheme.surface, MaterialTheme.shapes.small)
+                                .padding(12.dp)
+                        } else {
+                            Modifier
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         fontFamily = FontFamily.Monospace,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -607,6 +618,15 @@ private fun ExtensionNotLoadedDialog(
                         },
                         contentPadding = PaddingValues(0.dp),
                     ) {
+                        if (LocalExpressiveUi.current) {
+                            Icon(
+                                imageVector = MaterialSymbols.Rounded.ContentCopy,
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .padding(end = MaterialTheme.padding.small)
+                                    .size(18.dp),
+                            )
+                        }
                         Text(text = stringResource(MR.strings.ext_copy_stacktrace))
                     }
                 }
