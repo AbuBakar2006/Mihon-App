@@ -71,6 +71,7 @@ import mihon.icons.materialsymbols.rounded.Search
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.i18n.stringResource
+import tachiyomi.presentation.core.theme.active
 import tachiyomi.presentation.core.util.clearFocusOnSoftKeyboardHide
 import tachiyomi.presentation.core.util.runOnEnterKeyPressed
 import tachiyomi.presentation.core.util.secondaryItemAlpha
@@ -194,6 +195,7 @@ private fun titleStyle(isRoot: Boolean): TextStyle {
 internal fun AppBarIconButton(
     onClick: () -> Unit,
     enabled: Boolean = true,
+    isActive: Boolean = false,
     expressiveShape: Shape = CircleShape,
     content: @Composable () -> Unit,
 ) {
@@ -203,8 +205,16 @@ internal fun AppBarIconButton(
             enabled = enabled,
             shape = expressiveShape,
             colors = IconButtonDefaults.filledTonalIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurface,
+                containerColor = if (isActive) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
+                contentColor = if (isActive) {
+                    MaterialTheme.colorScheme.onPrimary
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
             ),
             content = content,
         )
@@ -267,11 +277,16 @@ fun AppBarActions(
             AppBarIconButton(
                 onClick = it.onClick,
                 enabled = it.enabled,
+                isActive = it.isActive,
                 expressiveShape = expressiveShape,
             ) {
                 Icon(
                     imageVector = it.icon,
-                    tint = it.iconTint ?: LocalContentColor.current,
+                    tint = if (it.isActive && !LocalExpressiveUi.current) {
+                        MaterialTheme.colorScheme.active
+                    } else {
+                        LocalContentColor.current
+                    },
                     contentDescription = it.title,
                 )
             }
@@ -502,7 +517,8 @@ sealed interface AppBar {
     data class Action(
         val title: String,
         val icon: ImageVector,
-        val iconTint: Color? = null,
+        /** Whether what the action controls is turned on, such as a filter. */
+        val isActive: Boolean = false,
         val onClick: () -> Unit,
         val enabled: Boolean = true,
     ) : AppBarAction

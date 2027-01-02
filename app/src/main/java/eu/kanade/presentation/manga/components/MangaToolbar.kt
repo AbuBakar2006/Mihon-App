@@ -2,7 +2,6 @@ package eu.kanade.presentation.manga.components
 
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.surfaceColorAtElevation
@@ -28,7 +27,6 @@ import mihon.icons.materialsymbols.rounded.SelectAll
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
-import tachiyomi.presentation.core.theme.active
 
 @Composable
 fun MangaToolbar(
@@ -128,7 +126,7 @@ fun MangaFilterAction(
 private fun filterAction(hasFilters: Boolean, onClickFilter: () -> Unit) = AppBar.Action(
     title = stringResource(MR.strings.action_filter),
     icon = MaterialSymbols.Rounded.FilterList,
-    iconTint = if (hasFilters) MaterialTheme.colorScheme.active else LocalContentColor.current,
+    isActive = hasFilters,
     onClick = onClickFilter,
 )
 
