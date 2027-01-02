@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="plum_primary">#FFACE7</color>
+    <color name="plum_primary">#EA84D2</color>
     <color name="plum_onPrimary">#5E0053</color>
     <color name="plum_primaryContainer">#7E186F</color>
     <color name="plum_onPrimaryContainer">#FFD7F0</color>
     <color name="plum_inversePrimary">#9B3489</color>
-    <color name="plum_secondary">#FFACE7</color>
+    <color name="plum_secondary">#EA84D2</color>
     <color name="plum_onSecondary">#5E0053</color>
     <color name="plum_secondaryContainer">#7E186F</color>
     <color name="plum_onSecondaryContainer">#FFD7F0</color>
@@ -19,7 +19,7 @@
     <color name="plum_onSurface">#ECDFE5</color>
     <color name="plum_surfaceVariant">#251D22</color>
     <color name="plum_onSurfaceVariant">#D2C2CA</color>
-    <color name="plum_surfaceTint">#FFACE7</color>
+    <color name="plum_surfaceTint">#EA84D2</color>
     <color name="plum_inverseSurface">#ECDFE5</color>
     <color name="plum_inverseOnSurface">#181215</color>
     <color name="plum_outline">#9D9097</color>

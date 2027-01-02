@@ -7,12 +7,12 @@ import androidx.compose.ui.graphics.Color
 internal object PlumColorScheme : BaseColorScheme() {
 
     override val darkScheme = darkColorScheme(
-        primary = Color(0xFFFFACE7),
+        primary = Color(0xFFEA84D2),
         onPrimary = Color(0xFF5E0053),
         primaryContainer = Color(0xFF7E186F),
         onPrimaryContainer = Color(0xFFFFD7F0),
         inversePrimary = Color(0xFF9B3489),
-        secondary = Color(0xFFFFACE7), // Unread badge
+        secondary = Color(0xFFEA84D2), // Unread badge
         onSecondary = Color(0xFF5E0053), // Unread badge text
         secondaryContainer = Color(0xFF7E186F), // Navigation bar selector pill & progress indicator (remaining)
         onSecondaryContainer = Color(0xFFFFD7F0), // Navigation bar selector icon
@@ -26,7 +26,7 @@ internal object PlumColorScheme : BaseColorScheme() {
         onSurface = Color(0xFFECDFE5),
         surfaceVariant = Color(0xFF251D22), // Navigation bar background (ThemePrefWidget)
         onSurfaceVariant = Color(0xFFD2C2CA),
-        surfaceTint = Color(0xFFFFACE7),
+        surfaceTint = Color(0xFFEA84D2),
         inverseSurface = Color(0xFFECDFE5),
         inverseOnSurface = Color(0xFF181215),
         outline = Color(0xFF9D9097),
@@ -43,7 +43,7 @@ internal object PlumColorScheme : BaseColorScheme() {
         onPrimary = Color(0xFFFFFFFF),
         primaryContainer = Color(0xFFFFD7F0),
         onPrimaryContainer = Color(0xFF310D2A),
-        inversePrimary = Color(0xFFFFACE7),
+        inversePrimary = Color(0xFFEA84D2),
         secondary = Color(0xFF9B3489), // Unread badge
         onSecondary = Color(0xFFFFFFFF), // Unread badge text
         secondaryContainer = Color(0xFFFFD7F0), // Navigation bar selector pill & progress indicator (remaining)
