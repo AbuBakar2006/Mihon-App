@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import eu.kanade.tachiyomi.R
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 
 @Composable
 fun LogoHeader(
@@ -32,6 +33,6 @@ fun LogoHeader(
                 .size(64.dp),
         )
 
-        HorizontalDivider()
+        if (!LocalExpressiveUi.current) HorizontalDivider()
     }
 }

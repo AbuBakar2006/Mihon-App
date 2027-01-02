@@ -1,8 +1,11 @@
 package eu.kanade.presentation.more
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.more.settings.widget.SwitchPreferenceWidget
@@ -21,7 +24,9 @@ import mihon.icons.materialsymbols.rounded.Storage
 import mihon.icons.materialsymbols.roundedfilled.VolunteerActivism
 import tachiyomi.core.common.Constants
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.ScrollbarLazyColumn
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
@@ -52,6 +57,7 @@ fun MoreScreen(
             }
             item {
                 SwitchPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = true, isLast = false),
                     title = stringResource(MR.strings.label_downloaded_only),
                     subtitle = stringResource(MR.strings.downloaded_only_summary),
                     icon = MaterialSymbols.Rounded.CloudOff,
@@ -61,6 +67,7 @@ fun MoreScreen(
             }
             item {
                 SwitchPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = false, isLast = true),
                     title = stringResource(MR.strings.pref_incognito_mode),
                     subtitle = stringResource(MR.strings.pref_incognito_mode_summary),
                     icon = MaterialSymbols.Rounded.Eyeglasses2,
@@ -69,11 +76,12 @@ fun MoreScreen(
                 )
             }
 
-            item { HorizontalDivider() }
+            item { GroupDivider() }
 
             item {
                 val downloadQueueState = downloadQueueStateProvider()
                 TextPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = true, isLast = false),
                     title = stringResource(MR.strings.label_download_queue),
                     subtitle = when (downloadQueueState) {
                         DownloadQueueState.Stopped -> null
@@ -102,6 +110,7 @@ fun MoreScreen(
             }
             item {
                 TextPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = false, isLast = false),
                     title = stringResource(MR.strings.categories),
                     icon = MaterialSymbols.AutoMirroredRounded.Label,
                     onPreferenceClick = onClickCategories,
@@ -109,6 +118,7 @@ fun MoreScreen(
             }
             item {
                 TextPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = false, isLast = false),
                     title = stringResource(MR.strings.label_stats),
                     icon = MaterialSymbols.Rounded.QueryStats,
                     onPreferenceClick = onClickStats,
@@ -116,16 +126,18 @@ fun MoreScreen(
             }
             item {
                 TextPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = false, isLast = true),
                     title = stringResource(MR.strings.label_data_storage),
                     icon = MaterialSymbols.Rounded.Storage,
                     onPreferenceClick = onClickDataAndStorage,
                 )
             }
 
-            item { HorizontalDivider() }
+            item { GroupDivider() }
 
             item {
                 TextPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = true, isLast = false),
                     title = stringResource(MR.strings.label_settings),
                     icon = MaterialSymbols.Rounded.Settings,
                     onPreferenceClick = onClickSettings,
@@ -133,6 +145,7 @@ fun MoreScreen(
             }
             item {
                 TextPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = false, isLast = false),
                     title = stringResource(MR.strings.label_support_us),
                     icon = MaterialSymbols.RoundedFilled.VolunteerActivism,
                     onPreferenceClick = onClickSupport,
@@ -140,6 +153,7 @@ fun MoreScreen(
             }
             item {
                 TextPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = false, isLast = false),
                     title = stringResource(MR.strings.pref_category_about),
                     icon = MaterialSymbols.Rounded.Info,
                     onPreferenceClick = onClickAbout,
@@ -147,11 +161,21 @@ fun MoreScreen(
             }
             item {
                 TextPreferenceWidget(
+                    modifier = Modifier.groupedItem(isFirst = false, isLast = true),
                     title = stringResource(MR.strings.label_help),
                     icon = MaterialSymbols.AutoMirroredRounded.Help,
                     onPreferenceClick = { uriHandler.openUri(Constants.URL_HELP) },
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun GroupDivider() {
+    if (LocalExpressiveUi.current) {
+        Spacer(modifier = Modifier.height(12.dp))
+    } else {
+        HorizontalDivider()
     }
 }
