@@ -21,13 +21,16 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import logcat.LogPriority
+import tachiyomi.core.common.preference.PreferenceStore
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.updates.interactor.GetUpdates
+import tachiyomi.presentation.widget.util.appDesignName
 
 @Inject
 class WidgetManager(
     private val getUpdates: GetUpdates,
     private val securityPreferences: SecurityPreferences,
+    private val preferenceStore: PreferenceStore,
 ) {
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -51,7 +54,8 @@ class WidgetManager(
                             after = BaseUpdatesGridGlanceWidget.DateLimit,
                         ),
                         securityPreferences.useAuthenticator.changes(),
-                        transform = { a, b -> a to b },
+                        preferenceStore.appDesignName.changes(),
+                        transform = { updates, locked, design -> updates to (locked to design) },
                     )
                 } else {
                     emptyFlow()

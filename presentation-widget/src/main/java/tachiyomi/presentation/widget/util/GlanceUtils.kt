@@ -1,13 +1,22 @@
 package tachiyomi.presentation.widget.util
 
+import androidx.annotation.DimenRes
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.glance.GlanceModifier
 import androidx.glance.appwidget.cornerRadius
+import tachiyomi.core.common.preference.Preference
+import tachiyomi.core.common.preference.PreferenceStore
 import tachiyomi.presentation.widget.R
 
-fun GlanceModifier.appWidgetBackgroundRadius(): GlanceModifier {
-    return this.cornerRadius(R.dimen.appwidget_background_radius)
+/**
+ * The name of the selected app design. The app module owns this setting as UiPreferences.appDesign.
+ */
+internal val PreferenceStore.appDesignName: Preference<String>
+    get() = getString("pref_app_design")
+
+fun GlanceModifier.appWidgetBackgroundRadius(@DimenRes radius: Int): GlanceModifier {
+    return this.cornerRadius(radius)
 }
 
 fun GlanceModifier.appWidgetInnerRadius(): GlanceModifier {

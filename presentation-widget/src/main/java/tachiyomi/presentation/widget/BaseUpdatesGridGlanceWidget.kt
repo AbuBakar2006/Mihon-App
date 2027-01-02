@@ -41,6 +41,7 @@ import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.minus
 import mihon.core.metro.metroGraph
 import mihon.presentation.widget.di.PresentationWidgetGraph
+import tachiyomi.core.common.preference.PreferenceStore
 import tachiyomi.domain.manga.model.MangaCover
 import tachiyomi.domain.updates.interactor.GetUpdates
 import tachiyomi.domain.updates.model.UpdatesWithRelations
@@ -48,6 +49,7 @@ import tachiyomi.presentation.widget.components.CoverHeight
 import tachiyomi.presentation.widget.components.CoverWidth
 import tachiyomi.presentation.widget.components.LockedWidget
 import tachiyomi.presentation.widget.components.UpdatesWidget
+import tachiyomi.presentation.widget.util.appDesignName
 import tachiyomi.presentation.widget.util.appWidgetBackgroundRadius
 import tachiyomi.presentation.widget.util.calculateRowAndColumnCount
 import kotlin.time.Clock
@@ -60,10 +62,16 @@ abstract class BaseUpdatesGridGlanceWidget : GlanceAppWidget() {
 
     @Inject private lateinit var preferences: SecurityPreferences
 
+    @Inject private lateinit var preferenceStore: PreferenceStore
+
+    protected val isExpressive: Boolean
+        get() = preferenceStore.appDesignName.get() == "EXPRESSIVE"
+
     override val sizeMode = SizeMode.Exact
 
     abstract val foreground: ColorProvider
     abstract val background: ImageProvider
+    open val backgroundRadius = R.dimen.appwidget_background_radius
     abstract val topPadding: Dp
     abstract val bottomPadding: Dp
 
@@ -75,7 +83,7 @@ abstract class BaseUpdatesGridGlanceWidget : GlanceAppWidget() {
             .background(background)
             .appWidgetBackground()
             .padding(top = topPadding, bottom = bottomPadding)
-            .appWidgetBackgroundRadius()
+            .appWidgetBackgroundRadius(backgroundRadius)
 
         val manager = GlanceAppWidgetManager(context)
         val ids = manager.getGlanceIds(javaClass)
