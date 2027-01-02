@@ -22,7 +22,7 @@ internal object TealTurqoiseColorScheme : BaseColorScheme() {
         tertiary = Color(0xFFBF1F2F), // Downloaded badge
         onTertiary = Color(0xFFFFFFFF), // Downloaded badge text
         tertiaryContainer = Color(0xFF200508),
-        onTertiaryContainer = Color(0xFFBF1F2F),
+        onTertiaryContainer = Color(0xFFFF7F7F),
         background = Color(0xFF202125),
         onBackground = Color(0xFFDFDEDA),
         surface = Color(0xFF202125),

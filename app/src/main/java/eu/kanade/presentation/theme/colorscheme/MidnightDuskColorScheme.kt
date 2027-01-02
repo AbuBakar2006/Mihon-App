@@ -61,7 +61,7 @@ internal object MidnightDuskColorScheme : BaseColorScheme() {
         tertiary = Color(0xFF006638), // Downloaded badge
         onTertiary = Color(0xFFFFFFFF), // Downloaded badge text
         tertiaryContainer = Color(0xFF00894b),
-        onTertiaryContainer = Color(0xFF2D1600),
+        onTertiaryContainer = Color(0xFF000000),
         background = Color(0xFFFFFBFF),
         onBackground = Color(0xFF1C1B1F),
         surface = Color(0xFFFFFBFF),
