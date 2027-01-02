@@ -9,6 +9,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.systemBars
@@ -19,7 +20,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -112,7 +112,10 @@ import tachiyomi.domain.track.model.Track
 import tachiyomi.domain.track.model.TrackDate
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.LabeledCheckbox
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.material.AlertDialogContent
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
+import tachiyomi.presentation.core.components.material.DialogDismissButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import kotlin.time.Clock
@@ -713,16 +716,11 @@ fun TrackDateRemoverScreen(
     }
     AlertDialogContent(
         modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars),
-        icon = {
-            Icon(
-                imageVector = MaterialSymbols.RoundedFilled.Delete,
-                contentDescription = null,
-            )
-        },
+        icon = RemoveIcon.takeUnless { LocalExpressiveUi.current },
         title = {
             Text(
                 text = stringResource(MR.strings.track_remove_date_conf_title),
-                textAlign = TextAlign.Center,
+                textAlign = if (LocalExpressiveUi.current) TextAlign.Start else TextAlign.Center,
             )
         },
         text = {
@@ -740,18 +738,14 @@ fun TrackDateRemoverScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small, Alignment.End),
             ) {
-                TextButton(onClick = navigator::pop) {
+                DialogDismissButton(onClick = navigator::pop) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
-                FilledTonalButton(
+                RemoveButton(
                     onClick = {
                         viewModel.removeDate()
                         navigator.popTo { it is TrackInfoDialogHomeRoute }
                     },
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                    ),
                 ) {
                     Text(text = stringResource(MR.strings.action_remove))
                 }
@@ -952,16 +946,11 @@ fun TrackerRemoveScreen(
     var removeRemoteTrack by remember { mutableStateOf(false) }
     AlertDialogContent(
         modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars),
-        icon = {
-            Icon(
-                imageVector = MaterialSymbols.RoundedFilled.Delete,
-                contentDescription = null,
-            )
-        },
+        icon = RemoveIcon.takeUnless { LocalExpressiveUi.current },
         title = {
             Text(
                 text = stringResource(MR.strings.track_delete_title, serviceName),
-                textAlign = TextAlign.Center,
+                textAlign = if (LocalExpressiveUi.current) TextAlign.Start else TextAlign.Center,
             )
         },
         text = {
@@ -989,19 +978,15 @@ fun TrackerRemoveScreen(
                     Alignment.End,
                 ),
             ) {
-                TextButton(onClick = navigator::pop) {
+                DialogDismissButton(onClick = navigator::pop) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
-                FilledTonalButton(
+                RemoveButton(
                     onClick = {
                         viewModel.unregisterTracking(serviceId)
                         if (removeRemoteTrack) viewModel.deleteMangaFromService()
                         navigator.pop()
                     },
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                    ),
                 ) {
                     Text(text = stringResource(MR.strings.action_ok))
                 }
@@ -1105,3 +1090,29 @@ fun TrackInfoDialog(
 }
 
 private val fade = fadeIn(tween(220, delayMillis = 90)) togetherWith fadeOut(tween(90))
+
+private val RemoveIcon: @Composable () -> Unit = {
+    Icon(
+        imageVector = MaterialSymbols.RoundedFilled.Delete,
+        contentDescription = null,
+    )
+}
+
+@Composable
+private fun RemoveButton(
+    onClick: () -> Unit,
+    content: @Composable RowScope.() -> Unit,
+) {
+    if (LocalExpressiveUi.current) {
+        DialogConfirmButton(onClick = onClick, content = content)
+    } else {
+        FilledTonalButton(
+            onClick = onClick,
+            colors = ButtonDefaults.filledTonalButtonColors(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+            ),
+            content = content,
+        )
+    }
+}
