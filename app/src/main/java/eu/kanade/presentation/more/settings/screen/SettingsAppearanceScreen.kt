@@ -142,6 +142,10 @@ data object SettingsAppearanceScreen : SearchableSettings {
                         true
                     },
                 ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = uiPreferences.floatingNavigationBar,
+                    title = stringResource(MR.strings.pref_floating_navigation_bar),
+                ),
                 Preference.PreferenceItem.ListPreference(
                     preference = uiPreferences.dateFormat,
                     entries = DateFormats

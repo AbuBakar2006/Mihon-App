@@ -48,6 +48,8 @@ class UiPreferences(
 
     val tabletUiMode: Preference<TabletUiMode> = preferenceStore.getEnum("tablet_ui_mode", TabletUiMode.AUTOMATIC)
 
+    val floatingNavigationBar: Preference<Boolean> = preferenceStore.getBoolean("pref_floating_navigation_bar", false)
+
     val imagesInDescription: Preference<Boolean> = preferenceStore.getBoolean("pref_render_images_description", true)
 
     companion object {
