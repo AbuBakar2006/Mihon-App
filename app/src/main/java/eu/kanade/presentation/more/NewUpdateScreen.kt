@@ -18,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.manga.components.MarkdownRender
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import eu.kanade.tachiyomi.ui.more.NewUpdateScreenModel
@@ -27,6 +28,10 @@ import mihon.icons.materialsymbols.rounded.UpdateDisabled
 import mihon.icons.materialsymbols.rounded.Verified
 import org.intellij.markdown.flavours.gfm.GFMFlavourDescriptor
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
+import tachiyomi.presentation.core.components.groupedItem
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
+import tachiyomi.presentation.core.components.material.DialogDismissButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.InfoScreen
@@ -50,12 +55,12 @@ fun NewUpdateScreen(
             title = { Text(text = stringResource(MR.strings.update_check_skip_title, versionName)) },
             text = { Text(text = stringResource(MR.strings.update_check_skip_message)) },
             dismissButton = {
-                TextButton(onClick = dismiss) {
+                DialogDismissButton(onClick = dismiss) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
             },
             confirmButton = {
-                TextButton(
+                DialogConfirmButton(
                     onClick = {
                         dismiss()
                         onSkipUpdate()
@@ -101,6 +106,13 @@ fun NewUpdateScreen(
             MarkdownRender(
                 content = changelogInfo,
                 flavour = remember { GFMFlavourDescriptor() },
+                modifier = if (LocalExpressiveUi.current) {
+                    Modifier
+                        .groupedItem(isFirst = true, isLast = true, horizontalPadding = 0.dp)
+                        .padding(MaterialTheme.padding.medium)
+                } else {
+                    Modifier
+                },
             )
 
             TextButton(

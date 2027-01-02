@@ -19,6 +19,7 @@ import mihon.app.di.appGraph
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.BugReport
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.InfoScreen
@@ -48,14 +49,22 @@ fun CrashScreen(
         Box(
             modifier = Modifier
                 .padding(vertical = MaterialTheme.padding.small)
-                .clip(MaterialTheme.shapes.small)
+                .clip(if (LocalExpressiveUi.current) MaterialTheme.shapes.large else MaterialTheme.shapes.small)
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+                .background(
+                    if (LocalExpressiveUi.current) {
+                        MaterialTheme.colorScheme.surfaceContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceVariant
+                    },
+                ),
         ) {
             Text(
                 text = exception.toString(),
                 modifier = Modifier
-                    .padding(all = MaterialTheme.padding.small),
+                    .padding(
+                        if (LocalExpressiveUi.current) MaterialTheme.padding.medium else MaterialTheme.padding.small,
+                    ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

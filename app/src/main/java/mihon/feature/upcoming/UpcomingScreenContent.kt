@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Badge
 import androidx.compose.material3.LocalContentColor
@@ -16,7 +16,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.font.FontWeight
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.components.relativeDateText
@@ -35,10 +34,12 @@ import tachiyomi.domain.manga.model.Manga
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
 import tachiyomi.presentation.core.components.TwoPanelBox
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.theme.active
+import tachiyomi.presentation.core.theme.header
 
 @Composable
 fun UpcomingScreenContent(
@@ -138,9 +139,7 @@ private fun DateHeading(
             modifier = Modifier
                 .padding(MaterialTheme.padding.small)
                 .padding(start = MaterialTheme.padding.small),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontWeight = FontWeight.SemiBold,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.header,
         )
         Badge(
             containerColor = MaterialTheme.colorScheme.primary,
@@ -174,21 +173,25 @@ private fun UpcomingScreenSmallImpl(
                 onClickDay = onClickDay,
             )
         }
-        items(
+        itemsIndexed(
             items = items,
-            key = { it.key },
-            contentType = {
+            key = { _, it -> it.key },
+            contentType = { _, it ->
                 when (it) {
                     is UpcomingUIModel.Header -> "header"
                     is UpcomingUIModel.Item -> "item"
                 }
             },
-        ) { item ->
+        ) { index, item ->
             when (item) {
                 is UpcomingUIModel.Item -> {
                     UpcomingItem(
                         upcoming = item.manga,
                         onClick = { onClickUpcoming(item.manga) },
+                        modifier = Modifier.groupedItem(
+                            isFirst = items.getOrNull(index - 1) !is UpcomingUIModel.Item,
+                            isLast = items.getOrNull(index + 1) !is UpcomingUIModel.Item,
+                        ),
                     )
                 }
 
@@ -226,21 +229,25 @@ private fun UpcomingScreenLargeImpl(
         },
         endContent = {
             FastScrollLazyColumn(state = listState) {
-                items(
+                itemsIndexed(
                     items = items,
-                    key = { it.key },
-                    contentType = {
+                    key = { _, it -> it.key },
+                    contentType = { _, it ->
                         when (it) {
                             is UpcomingUIModel.Header -> "header"
                             is UpcomingUIModel.Item -> "item"
                         }
                     },
-                ) { item ->
+                ) { index, item ->
                     when (item) {
                         is UpcomingUIModel.Item -> {
                             UpcomingItem(
                                 upcoming = item.manga,
                                 onClick = { onClickUpcoming(item.manga) },
+                                modifier = Modifier.groupedItem(
+                                    isFirst = items.getOrNull(index - 1) !is UpcomingUIModel.Item,
+                                    isLast = items.getOrNull(index + 1) !is UpcomingUIModel.Item,
+                                ),
                             )
                         }
 
