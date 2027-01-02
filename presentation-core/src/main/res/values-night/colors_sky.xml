@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sky_primary">#8CCBF5</color>
+    <color name="sky_onPrimary">#00344F</color>
+    <color name="sky_primaryContainer">#0B4C72</color>
+    <color name="sky_onPrimaryContainer">#CFE8FA</color>
+    <color name="sky_inversePrimary">#006BA6</color>
+    <color name="sky_secondary">#8CCBF5</color>
+    <color name="sky_onSecondary">#00344F</color>
+    <color name="sky_secondaryContainer">#0B4C72</color>
+    <color name="sky_onSecondaryContainer">#CFE8FA</color>
+    <color name="sky_tertiary">#DCE9F3</color>
+    <color name="sky_onTertiary">#0C2A3E</color>
+    <color name="sky_tertiaryContainer">#2A4356</color>
+    <color name="sky_onTertiaryContainer">#DCE9F3</color>
+    <color name="sky_background">#0A1620</color>
+    <color name="sky_onBackground">#DCE9F3</color>
+    <color name="sky_surface">#0A1620</color>
+    <color name="sky_onSurface">#DCE9F3</color>
+    <color name="sky_surfaceVariant">#132431</color>
+    <color name="sky_onSurfaceVariant">#A9C0D2</color>
+    <color name="sky_surfaceTint">#8CCBF5</color>
+    <color name="sky_inverseSurface">#DCE9F3</color>
+    <color name="sky_inverseOnSurface">#0A1620</color>
+    <color name="sky_outline">#78909F</color>
+    <color name="sky_surfaceContainerLowest">#070F16</color>
+    <color name="sky_surfaceContainerLow">#0F1D29</color>
+    <color name="sky_surfaceContainer">#132431</color>
+    <color name="sky_surfaceContainerHigh">#1B303F</color>
+    <color name="sky_surfaceContainerHighest">#253C4D</color>
+</resources>

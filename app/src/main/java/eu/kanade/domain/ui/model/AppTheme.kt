@@ -28,6 +28,7 @@ enum class AppTheme(val titleRes: StringResource?, val base: AppTheme? = null) {
     TAKO(MR.strings.theme_tako),
     TEALTURQUOISE(MR.strings.theme_tealturquoise),
     TIDAL_WAVE(MR.strings.theme_tidalwave),
+    SKY(MR.strings.theme_sky, TIDAL_WAVE),
     YINYANG(MR.strings.theme_yinyang),
     YOTSUBA(MR.strings.theme_yotsuba),
     TOKYONIGHT(MR.strings.theme_tokyonight),

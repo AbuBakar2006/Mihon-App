@@ -483,6 +483,38 @@
         <item name="colorSurfaceContainerLowest">@color/tidalwave_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Sky">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/sky_primary</item>
+        <item name="colorOnPrimary">@color/sky_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/sky_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/sky_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/sky_inversePrimary</item>
+        <item name="colorSecondary">@color/sky_secondary</item>
+        <item name="colorOnSecondary">@color/sky_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/sky_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/sky_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/sky_tertiary</item>
+        <item name="colorOnTertiary">@color/sky_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/sky_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/sky_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/sky_background</item>
+        <item name="colorOnBackground">@color/sky_onBackground</item>
+        <item name="colorSurface">@color/sky_surface</item>
+        <item name="colorOnSurface">@color/sky_onSurface</item>
+        <item name="colorSurfaceVariant">@color/sky_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/sky_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/sky_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/sky_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/sky_inverseOnSurface</item>
+        <item name="colorOutline">@color/sky_outline</item>
+        <item name="colorSurfaceContainer">@color/sky_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/sky_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/sky_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/sky_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/sky_surfaceContainerLowest</item>
+    </style>
+
     <style name="Theme.Tachiyomi.Ink">
         <!-- Theme Colors -->
         <item name="colorPrimary">@color/ink_primary</item>

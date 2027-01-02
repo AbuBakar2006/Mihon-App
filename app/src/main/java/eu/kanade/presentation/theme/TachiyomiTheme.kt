@@ -37,6 +37,7 @@ import eu.kanade.presentation.theme.colorscheme.NordColorScheme
 import eu.kanade.presentation.theme.colorscheme.PersimmonColorScheme
 import eu.kanade.presentation.theme.colorscheme.PlumColorScheme
 import eu.kanade.presentation.theme.colorscheme.SignalColorScheme
+import eu.kanade.presentation.theme.colorscheme.SkyColorScheme
 import eu.kanade.presentation.theme.colorscheme.StrawberryColorScheme
 import eu.kanade.presentation.theme.colorscheme.SunsetColorScheme
 import eu.kanade.presentation.theme.colorscheme.TachiyomiColorScheme
@@ -214,6 +215,7 @@ private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.TAKO to TakoColorScheme,
     AppTheme.TEALTURQUOISE to TealTurqoiseColorScheme,
     AppTheme.TIDAL_WAVE to TidalWaveColorScheme,
+    AppTheme.SKY to SkyColorScheme,
     AppTheme.YINYANG to YinYangColorScheme,
     AppTheme.YOTSUBA to YotsubaColorScheme,
     AppTheme.INK to InkColorScheme,
