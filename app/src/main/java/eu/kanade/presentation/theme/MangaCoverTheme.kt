@@ -33,6 +33,7 @@ import mihon.app.di.appGraph
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.model.MangaCover
 import tachiyomi.domain.manga.model.asMangaCover
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.util.collectAsState
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -79,13 +80,15 @@ fun MangaCoverTheme(
 
     val isDark = isSystemInDarkTheme()
     val isAmoled = uiPreferences.themeDarkAmoled.get()
-    val coverColorScheme = remember(coverColor, isDark, isAmoled) {
+    val isExpressive = LocalExpressiveUi.current
+    val coverColorScheme = remember(coverColor, isDark, isAmoled, isExpressive) {
         coverColor?.let {
-            MonetCompatColorScheme(seed = Color(it), style = PaletteStyle.Content).getColorScheme(
+            val colorScheme = MonetCompatColorScheme(seed = Color(it), style = PaletteStyle.Content).getColorScheme(
                 isDark = isDark,
                 isAmoled = isAmoled,
                 overrideDarkSurfaceContainers = false,
             )
+            if (isExpressive) colorScheme.withVisibleContainers() else colorScheme
         }
     }
     MaterialTheme(colorScheme = coverColorScheme ?: MaterialTheme.colorScheme) {

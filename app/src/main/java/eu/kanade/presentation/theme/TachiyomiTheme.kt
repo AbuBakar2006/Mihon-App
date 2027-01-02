@@ -13,6 +13,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -85,11 +86,7 @@ private fun BaseTachiyomiTheme(
                 isDark = isDark,
                 isAmoled = isAmoled,
             )
-            if (isExpressive && appTheme == AppTheme.MONOCHROME) {
-                colorScheme.withVisibleContainers(isDark)
-            } else {
-                colorScheme
-            }
+            if (isExpressive) colorScheme.withVisibleContainers() else colorScheme
         },
         shapes = if (isExpressive) ExpressiveShapes else null,
         typography = if (isExpressive) ExpressiveTypography else null,
@@ -111,12 +108,10 @@ fun FullCoverTheme(
         return
     }
     val colorScheme = MaterialTheme.colorScheme
-    val hasHiddenContainers = colorScheme.surfaceContainerHigh == colorScheme.background
+    val isExpressive = LocalExpressiveUi.current
     MaterialTheme(
-        colorScheme = if (hasHiddenContainers) {
-            colorScheme.withVisibleContainers(isDark = colorScheme.background.luminance() < 0.5f)
-        } else {
-            colorScheme
+        colorScheme = remember(colorScheme, isExpressive) {
+            if (isExpressive) colorScheme else colorScheme.withVisibleContainers()
         },
     ) {
         CompositionLocalProvider(LocalExpressiveUi provides true, content = content)
@@ -124,14 +119,41 @@ fun FullCoverTheme(
 }
 
 /**
- * Monochrome has one color for the page and everything on it, which hides the cards and buttons of the Expressive
- * design, as they have no outlines.
+ * Sets the cards, buttons and tabs of the Expressive design apart from the page, as they have no outlines and some
+ * themes give them almost the same color.
  */
-private fun ColorScheme.withVisibleContainers(isDark: Boolean): ColorScheme = copy(
-    surfaceContainer = if (isDark) Color(0xFF1C1C1C) else Color(0xFFEFEFEF),
-    surfaceContainerHigh = if (isDark) Color(0xFF282828) else Color(0xFFE4E4E4),
-    surfaceContainerHighest = if (isDark) Color(0xFF343434) else Color(0xFFD9D9D9),
-)
+internal fun ColorScheme.withVisibleContainers(): ColorScheme {
+    // Monochrome has one color for the page and everything on it
+    if (surfaceContainerHigh == background) {
+        val isDark = background.luminance() < 0.5f
+        return copy(
+            surfaceContainer = if (isDark) Color(0xFF1C1C1C) else Color(0xFFEFEFEF),
+            surfaceContainerHigh = if (isDark) Color(0xFF282828) else Color(0xFFE4E4E4),
+            surfaceContainerHighest = if (isDark) Color(0xFF343434) else Color(0xFFD9D9D9),
+        )
+    }
+
+    val cardColor = if (contrast(surfaceContainer, background) < MinCardContrast) {
+        onSurface.copy(alpha = 0.03f).compositeOver(surfaceContainer)
+    } else {
+        surfaceContainer
+    }
+    val buttonColor = onSurface.copy(alpha = 0.025f).compositeOver(cardColor)
+    val tabColor = onSurface.copy(alpha = 0.05f).compositeOver(cardColor)
+    return copy(
+        surfaceContainer = cardColor,
+        surfaceContainerHigh = maxOf(surfaceContainerHigh, buttonColor, compareBy { contrast(it, background) }),
+        surfaceContainerHighest = maxOf(surfaceContainerHighest, tabColor, compareBy { contrast(it, background) }),
+    )
+}
+
+private fun contrast(first: Color, second: Color): Float {
+    val luminances = listOf(first.luminance(), second.luminance())
+    return (luminances.max() + 0.05f) / (luminances.min() + 0.05f)
+}
+
+@Suppress("ConstPropertyName")
+private const val MinCardContrast = 1.075f
 
 private val ExpressiveTypography = Typography().run {
     copy(
