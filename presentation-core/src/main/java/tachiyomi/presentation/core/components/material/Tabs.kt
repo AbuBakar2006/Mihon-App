@@ -1,6 +1,7 @@
 package tachiyomi.presentation.core.components.material
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -8,11 +9,18 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.sp
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.Pill
 
 @Composable
 fun TabText(text: String, badgeCount: Int? = null) {
     val pillAlpha = if (isSystemInDarkTheme()) 0.12f else 0.08f
+    // Selected tabs of the Expressive design are filled, and the count has to stand out from that color
+    val badgeColor = if (LocalExpressiveUi.current) {
+        LocalContentColor.current
+    } else {
+        MaterialTheme.colorScheme.onBackground
+    }
 
     Layout(
         content = {
@@ -24,7 +32,8 @@ fun TabText(text: String, badgeCount: Int? = null) {
             if (badgeCount != null) {
                 Pill(
                     text = "$badgeCount",
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = pillAlpha),
+                    color = badgeColor.copy(alpha = pillAlpha),
+                    contentColor = badgeColor,
                     fontSize = 10.sp,
                 )
             }

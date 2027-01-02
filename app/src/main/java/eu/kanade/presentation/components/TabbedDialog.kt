@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -28,6 +29,8 @@ import kotlinx.coroutines.launch
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.MoreVert
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.ConnectedTabRow
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.LocalSheetOpened
 import tachiyomi.presentation.core.components.material.TabText
 import tachiyomi.presentation.core.i18n.stringResource
@@ -53,19 +56,33 @@ fun TabbedDialog(
         val scope = rememberCoroutineScope()
 
         Column {
-            Row {
-                PrimaryTabRow(
-                    modifier = Modifier.weight(1f),
-                    selectedTabIndex = pagerState.currentPage,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                ) {
-                    tabTitles.fastForEachIndexed { index, tab ->
-                        Tab(
-                            selected = pagerState.currentPage == index,
-                            onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
-                            text = { TabText(text = tab) },
-                            unselectedContentColor = MaterialTheme.colorScheme.onSurface,
-                        )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val onTabClick: (Int) -> Unit = { index -> scope.launch { pagerState.animateScrollToPage(index) } }
+                if (LocalExpressiveUi.current) {
+                    ConnectedTabRow(
+                        selectedTabIndex = pagerState.currentPage,
+                        tabCount = tabTitles.size,
+                        onTabClick = onTabClick,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(top = 16.dp),
+                    ) { index ->
+                        TabText(text = tabTitles[index])
+                    }
+                } else {
+                    PrimaryTabRow(
+                        modifier = Modifier.weight(1f),
+                        selectedTabIndex = pagerState.currentPage,
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    ) {
+                        tabTitles.fastForEachIndexed { index, tab ->
+                            Tab(
+                                selected = pagerState.currentPage == index,
+                                onClick = { onTabClick(index) },
+                                text = { TabText(text = tab) },
+                                unselectedContentColor = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
                     }
                 }
 

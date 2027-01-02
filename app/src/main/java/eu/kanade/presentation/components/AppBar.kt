@@ -1,10 +1,13 @@
 package eu.kanade.presentation.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -12,11 +15,15 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TooltipAnchorPosition
@@ -42,12 +49,14 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -60,6 +69,7 @@ import mihon.icons.materialsymbols.rounded.Close
 import mihon.icons.materialsymbols.rounded.MoreVert
 import mihon.icons.materialsymbols.rounded.Search
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.clearFocusOnSoftKeyboardHide
 import tachiyomi.presentation.core.util.runOnEnterKeyPressed
@@ -139,7 +149,7 @@ fun AppBar(
         TopAppBar(
             navigationIcon = {
                 if (isActionMode) {
-                    IconButton(onClick = onCancelActionMode) {
+                    AppBarIconButton(onClick = onCancelActionMode) {
                         Icon(
                             imageVector = MaterialSymbols.Rounded.Close,
                             contentDescription = stringResource(MR.strings.action_cancel),
@@ -147,13 +157,18 @@ fun AppBar(
                     }
                 } else {
                     navigateUp?.let {
-                        IconButton(onClick = it) {
+                        AppBarIconButton(onClick = it) {
                             UpIcon(navigationIcon = navigationIcon)
                         }
                     }
                 }
             },
-            title = titleContent,
+            title = {
+                ProvideTextStyle(
+                    value = titleStyle(isRoot = navigateUp == null && !isActionMode),
+                    content = titleContent,
+                )
+            },
             actions = actions,
             colors = TopAppBarDefaults.topAppBarColors(
                 containerColor = backgroundColor ?: MaterialTheme.colorScheme.surfaceColorAtElevation(
@@ -162,6 +177,39 @@ fun AppBar(
             ),
             scrollBehavior = scrollBehavior,
         )
+    }
+}
+
+@Composable
+private fun titleStyle(isRoot: Boolean): TextStyle {
+    val style = LocalTextStyle.current
+    return when {
+        !LocalExpressiveUi.current -> style
+        isRoot -> style.merge(fontSize = 36.sp, lineHeight = 44.sp, fontWeight = FontWeight.ExtraBold)
+        else -> style.merge(fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold)
+    }
+}
+
+@Composable
+internal fun AppBarIconButton(
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    expressiveShape: Shape = CircleShape,
+    content: @Composable () -> Unit,
+) {
+    if (LocalExpressiveUi.current) {
+        FilledTonalIconButton(
+            onClick = onClick,
+            enabled = enabled,
+            shape = expressiveShape,
+            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ),
+            content = content,
+        )
+    } else {
+        IconButton(onClick = onClick, enabled = enabled, content = content)
     }
 }
 
@@ -177,6 +225,11 @@ fun AppBarTitle(
                 text = it,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                style = if (LocalExpressiveUi.current && subtitle != null) {
+                    MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                } else {
+                    LocalTextStyle.current
+                },
             )
         }
         subtitle?.let {
@@ -196,6 +249,7 @@ fun AppBarTitle(
 @Composable
 fun AppBarActions(
     actions: List<AppBar.AppBarAction>,
+    expressiveShape: Shape = CircleShape,
 ) {
     var showMenu by remember { mutableStateOf(false) }
 
@@ -210,9 +264,10 @@ fun AppBarActions(
             state = rememberTooltipState(),
             focusable = false,
         ) {
-            IconButton(
+            AppBarIconButton(
                 onClick = it.onClick,
                 enabled = it.enabled,
+                expressiveShape = expressiveShape,
             ) {
                 Icon(
                     imageVector = it.icon,
@@ -235,8 +290,9 @@ fun AppBarActions(
             state = rememberTooltipState(),
             focusable = false,
         ) {
-            IconButton(
+            AppBarIconButton(
                 onClick = { showMenu = !showMenu },
+                expressiveShape = expressiveShape,
             ) {
                 Icon(
                     MaterialSymbols.Rounded.MoreVert,
@@ -357,7 +413,11 @@ fun SearchToolbar(
                             ),
                         )
                     },
-                    container = {},
+                    container = {
+                        if (LocalExpressiveUi.current) {
+                            Box(Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape))
+                        }
+                    },
                 ),
             )
         },
@@ -379,7 +439,7 @@ fun SearchToolbar(
                         state = rememberTooltipState(),
                         focusable = false,
                     ) {
-                        IconButton(
+                        AppBarIconButton(
                             onClick = onClick,
                         ) {
                             Icon(
@@ -399,7 +459,7 @@ fun SearchToolbar(
                         state = rememberTooltipState(),
                         focusable = false,
                     ) {
-                        IconButton(
+                        AppBarIconButton(
                             onClick = {
                                 searchFieldState.clearText()
                                 onClick()

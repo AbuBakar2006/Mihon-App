@@ -45,6 +45,11 @@ fun AdaptiveSheet(
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val sheetColor = if (LocalExpressiveUi.current) {
+        MaterialTheme.colorScheme.surface
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerHigh
+    }
     if (isTabletUi) {
         Dialog(
             onDismissRequest = onDismissRequest,
@@ -83,7 +88,7 @@ fun AdaptiveSheet(
                         .padding(vertical = 16.dp)
                         .then(modifier),
                     shape = MaterialTheme.shapes.extraLarge,
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    color = sheetColor,
                     content = {
                         BackHandler(
                             enabled =
@@ -109,7 +114,7 @@ fun AdaptiveSheet(
             sheetState = sheetState,
             sheetMaxWidth = 460.dp,
             sheetGesturesEnabled = enableImplicitDismiss,
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            containerColor = sheetColor,
             dragHandle = null,
             properties = ModalBottomSheetProperties(
                 shouldDismissOnBackPress = enableImplicitDismiss,

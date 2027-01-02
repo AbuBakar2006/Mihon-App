@@ -331,6 +331,7 @@ fun TriStateItem(
 ) {
     Row(
         modifier = Modifier
+            .groupedItem(isFirst = true, isLast = true)
             .clickable(
                 enabled = enabled && onClick != null,
                 onClick = {
@@ -343,7 +344,7 @@ fun TriStateItem(
             )
             .fillMaxWidth()
             .padding(
-                horizontal = SettingsItemsPaddings.Horizontal,
+                horizontal = if (LocalExpressiveUi.current) 16.dp else SettingsItemsPaddings.Horizontal,
                 vertical = SettingsItemsPaddings.Vertical,
             ),
         verticalAlignment = Alignment.CenterVertically,
@@ -437,10 +438,11 @@ private fun BaseSettingsItem(
 ) {
     Row(
         modifier = Modifier
+            .groupedItem(isFirst = true, isLast = true)
             .clickable(onClick = onClick)
             .fillMaxWidth()
             .padding(
-                horizontal = SettingsItemsPaddings.Horizontal,
+                horizontal = if (LocalExpressiveUi.current) 16.dp else SettingsItemsPaddings.Horizontal,
                 vertical = SettingsItemsPaddings.Vertical,
             ),
         verticalAlignment = Alignment.CenterVertically,
