@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="plum_primary">#FFACE7</color>
+    <color name="plum_onPrimary">#5E0053</color>
+    <color name="plum_primaryContainer">#7E186F</color>
+    <color name="plum_onPrimaryContainer">#FFD7F0</color>
+    <color name="plum_inversePrimary">#9B3489</color>
+    <color name="plum_secondary">#FFACE7</color>
+    <color name="plum_onSecondary">#5E0053</color>
+    <color name="plum_secondaryContainer">#7E186F</color>
+    <color name="plum_onSecondaryContainer">#FFD7F0</color>
+    <color name="plum_tertiary">#99CBFF</color>
+    <color name="plum_onTertiary">#181215</color>
+    <color name="plum_tertiaryContainer">#004A78</color>
+    <color name="plum_onTertiaryContainer">#CFE5FF</color>
+    <color name="plum_background">#181215</color>
+    <color name="plum_onBackground">#ECDFE5</color>
+    <color name="plum_surface">#181215</color>
+    <color name="plum_onSurface">#ECDFE5</color>
+    <color name="plum_surfaceVariant">#251D22</color>
+    <color name="plum_onSurfaceVariant">#D2C2CA</color>
+    <color name="plum_surfaceTint">#FFACE7</color>
+    <color name="plum_inverseSurface">#ECDFE5</color>
+    <color name="plum_inverseOnSurface">#181215</color>
+    <color name="plum_outline">#9D9097</color>
+    <color name="plum_surfaceContainerLowest">#110D0F</color>
+    <color name="plum_surfaceContainerLow">#1E181C</color>
+    <color name="plum_surfaceContainer">#251D22</color>
+    <color name="plum_surfaceContainerHigh">#342930</color>
+    <color name="plum_surfaceContainerHighest">#3E313A</color>
+</resources>

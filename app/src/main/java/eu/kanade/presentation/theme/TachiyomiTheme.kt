@@ -19,6 +19,7 @@ import eu.kanade.presentation.theme.colorscheme.MonetColorScheme
 import eu.kanade.presentation.theme.colorscheme.MonochromeColorScheme
 import eu.kanade.presentation.theme.colorscheme.NordColorScheme
 import eu.kanade.presentation.theme.colorscheme.PersimmonColorScheme
+import eu.kanade.presentation.theme.colorscheme.PlumColorScheme
 import eu.kanade.presentation.theme.colorscheme.StrawberryColorScheme
 import eu.kanade.presentation.theme.colorscheme.TachiyomiColorScheme
 import eu.kanade.presentation.theme.colorscheme.TakoColorScheme
@@ -110,4 +111,5 @@ private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.PERSIMMON to PersimmonColorScheme,
     AppTheme.YUZU to YuzuColorScheme,
     AppTheme.MATCHA to MatchaColorScheme,
+    AppTheme.PLUM to PlumColorScheme,
 )

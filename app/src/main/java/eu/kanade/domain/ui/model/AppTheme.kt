@@ -10,6 +10,7 @@ enum class AppTheme(val titleRes: StringResource?) {
     PERSIMMON(MR.strings.theme_persimmon),
     YUZU(MR.strings.theme_yuzu),
     MATCHA(MR.strings.theme_matcha),
+    PLUM(MR.strings.theme_plum),
     CATPPUCCIN(MR.strings.theme_catppuccin),
     GREEN_APPLE(MR.strings.theme_greenapple),
     LAVENDER(MR.strings.theme_lavender),

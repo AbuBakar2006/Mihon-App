@@ -611,6 +611,38 @@
         <item name="colorSurfaceContainerLowest">@color/matcha_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Plum">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/plum_primary</item>
+        <item name="colorOnPrimary">@color/plum_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/plum_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/plum_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/plum_inversePrimary</item>
+        <item name="colorSecondary">@color/plum_secondary</item>
+        <item name="colorOnSecondary">@color/plum_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/plum_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/plum_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/plum_tertiary</item>
+        <item name="colorOnTertiary">@color/plum_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/plum_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/plum_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/plum_background</item>
+        <item name="colorOnBackground">@color/plum_onBackground</item>
+        <item name="colorSurface">@color/plum_surface</item>
+        <item name="colorOnSurface">@color/plum_onSurface</item>
+        <item name="colorSurfaceVariant">@color/plum_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/plum_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/plum_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/plum_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/plum_inverseOnSurface</item>
+        <item name="colorOutline">@color/plum_outline</item>
+        <item name="colorSurfaceContainer">@color/plum_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/plum_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/plum_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/plum_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/plum_surfaceContainerLowest</item>
+    </style>
+
     <!--== Nord Theme ==-->
     <style name="Theme.Tachiyomi.Nord">
         <!-- Theme Colors -->
