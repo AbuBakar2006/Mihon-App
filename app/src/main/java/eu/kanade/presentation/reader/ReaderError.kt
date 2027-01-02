@@ -17,6 +17,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**
@@ -40,7 +41,11 @@ fun ReaderError(
     ) {
         Text(
             text = message ?: stringResource(MR.strings.decode_image_error),
-            style = MaterialTheme.typography.bodyMedium,
+            style = if (LocalExpressiveUi.current) {
+                MaterialTheme.typography.bodyLarge
+            } else {
+                MaterialTheme.typography.bodyMedium
+            },
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
         )
