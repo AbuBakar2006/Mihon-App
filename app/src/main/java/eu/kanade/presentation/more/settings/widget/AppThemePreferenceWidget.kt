@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DividerDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -57,11 +59,17 @@ internal fun AppThemePreferenceWidget(
 ) {
     BasePreferenceWidget(
         subcomponent = {
-            AppThemesList(
-                currentTheme = value,
-                amoled = amoled,
-                onItemClick = onItemClick,
-            )
+            Column {
+                AppThemesList(
+                    currentTheme = value,
+                    amoled = amoled,
+                    onItemClick = onItemClick,
+                )
+                AppThemeVariants(
+                    currentTheme = value,
+                    onItemClick = onItemClick,
+                )
+            }
         },
     )
 }
@@ -74,7 +82,8 @@ private fun AppThemesList(
 ) {
     val appThemes = remember {
         AppTheme.entries
-            .filterNot { it.titleRes == null || (it == AppTheme.MONET && !DeviceUtil.isDynamicColorAvailable) }
+            .filter { it.titleRes != null && it.base == null }
+            .filterNot { it == AppTheme.MONET && !DeviceUtil.isDynamicColorAvailable }
     }
     LazyRow(
         contentPadding = PaddingValues(horizontal = PrefsHorizontalPadding),
@@ -84,18 +93,21 @@ private fun AppThemesList(
             items = appThemes,
             key = { it.name },
         ) { appTheme ->
+            val selected = appTheme == (currentTheme.base ?: currentTheme)
+            val variants = remember(appTheme) { appTheme.variants }
             Column(
                 modifier = Modifier
                     .width(114.dp)
                     .padding(top = 8.dp),
             ) {
                 TachiyomiTheme(
-                    appTheme = appTheme,
+                    appTheme = if (selected) currentTheme else appTheme,
                     amoled = amoled,
                 ) {
                     AppThemePreviewItem(
-                        selected = currentTheme == appTheme,
-                        onClick = { onItemClick(appTheme) },
+                        selected = selected,
+                        // Tapping the chosen theme again keeps its variant
+                        onClick = { if (!selected) onItemClick(appTheme) },
                     )
                 }
 
@@ -108,10 +120,84 @@ private fun AppThemesList(
                         .secondaryItemAlpha(),
                     textAlign = TextAlign.Center,
                     maxLines = 2,
-                    minLines = 2,
+                    minLines = if (variants.size > 1) 1 else 2,
                     style = MaterialTheme.typography.bodyMedium,
                 )
+
+                if (variants.size > 1) {
+                    // As high as the second line of the other names
+                    Row(
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .padding(top = 5.dp, bottom = 7.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        variants.forEach { variant ->
+                            TachiyomiTheme(appTheme = variant) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(8.dp)
+                                        .background(MaterialTheme.colorScheme.primary, CircleShape),
+                                )
+                            }
+                        }
+                    }
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun AppThemeVariants(
+    currentTheme: AppTheme,
+    onItemClick: (AppTheme) -> Unit,
+) {
+    val variants = remember(currentTheme) { (currentTheme.base ?: currentTheme).variants }
+    if (variants.size == 1) return
+
+    FlowRow(
+        modifier = Modifier.padding(start = PrefsHorizontalPadding, top = 8.dp, end = PrefsHorizontalPadding),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(MR.strings.pref_app_theme_variant),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        variants.forEach { variant ->
+            FilterChip(
+                selected = variant == currentTheme,
+                onClick = { onItemClick(variant) },
+                label = { Text(stringResource(variant.titleRes!!)) },
+                leadingIcon = { AppThemeVariantIcon(variant) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun AppThemeVariantIcon(variant: AppTheme) {
+    Row(
+        modifier = Modifier
+            .size(20.dp)
+            .clip(CircleShape)
+            .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
+    ) {
+        TachiyomiTheme(appTheme = variant) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.primary),
+            )
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+            )
         }
     }
 }

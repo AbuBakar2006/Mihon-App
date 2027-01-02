@@ -3,7 +3,10 @@ package eu.kanade.domain.ui.model
 import dev.icerock.moko.resources.StringResource
 import tachiyomi.i18n.MR
 
-enum class AppTheme(val titleRes: StringResource?) {
+/**
+ * @property base the theme this one is a variant of.
+ */
+enum class AppTheme(val titleRes: StringResource?, val base: AppTheme? = null) {
     DEFAULT(MR.strings.label_default),
     MONET(MR.strings.theme_monet),
     INK(MR.strings.theme_ink),
@@ -32,4 +35,11 @@ enum class AppTheme(val titleRes: StringResource?) {
     DARK_BLUE(null),
     HOT_PINK(null),
     BLUE(null),
+    ;
+
+    /**
+     * The theme itself, followed by its variants.
+     */
+    val variants: List<AppTheme>
+        get() = entries.filter { it == this || it.base == this }
 }
