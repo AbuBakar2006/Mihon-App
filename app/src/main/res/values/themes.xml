@@ -483,6 +483,38 @@
         <item name="colorSurfaceContainerLowest">@color/tidalwave_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Ink">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ink_primary</item>
+        <item name="colorOnPrimary">@color/ink_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ink_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ink_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ink_inversePrimary</item>
+        <item name="colorSecondary">@color/ink_secondary</item>
+        <item name="colorOnSecondary">@color/ink_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ink_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ink_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ink_tertiary</item>
+        <item name="colorOnTertiary">@color/ink_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ink_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ink_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ink_background</item>
+        <item name="colorOnBackground">@color/ink_onBackground</item>
+        <item name="colorSurface">@color/ink_surface</item>
+        <item name="colorOnSurface">@color/ink_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ink_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ink_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/ink_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/ink_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ink_inverseOnSurface</item>
+        <item name="colorOutline">@color/ink_outline</item>
+        <item name="colorSurfaceContainer">@color/ink_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ink_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ink_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ink_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ink_surfaceContainerLowest</item>
+    </style>
+
     <!--== Nord Theme ==-->
     <style name="Theme.Tachiyomi.Nord">
         <!-- Theme Colors -->

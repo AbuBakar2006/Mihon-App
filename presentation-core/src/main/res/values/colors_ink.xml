@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink_primary">#26211D</color>
+    <color name="ink_onPrimary">#FFFFFF</color>
+    <color name="ink_primaryContainer">#E4D4CA</color>
+    <color name="ink_onPrimaryContainer">#201B17</color>
+    <color name="ink_inversePrimary">#F4E9E2</color>
+    <color name="ink_secondary">#26211D</color>
+    <color name="ink_onSecondary">#FFFFFF</color>
+    <color name="ink_secondaryContainer">#E4D4CA</color>
+    <color name="ink_onSecondaryContainer">#201B17</color>
+    <color name="ink_tertiary">#CB2C16</color>
+    <color name="ink_onTertiary">#FFFFFF</color>
+    <color name="ink_tertiaryContainer">#D5341D</color>
+    <color name="ink_onTertiaryContainer">#FFFFFF</color>
+    <color name="ink_background">#FFF8F4</color>
+    <color name="ink_onBackground">#1E1B17</color>
+    <color name="ink_surface">#FFF8F4</color>
+    <color name="ink_onSurface">#1E1B17</color>
+    <color name="ink_surfaceVariant">#F6ECE4</color>
+    <color name="ink_onSurfaceVariant">#4B4640</color>
+    <color name="ink_surfaceTint">#26211D</color>
+    <color name="ink_inverseSurface">#1E1B17</color>
+    <color name="ink_inverseOnSurface">#FFF8F4</color>
+    <color name="ink_outline">#7F7972</color>
+    <color name="ink_surfaceContainerLowest">#FFFFFF</color>
+    <color name="ink_surfaceContainerLow">#FAF2EC</color>
+    <color name="ink_surfaceContainer">#F6ECE4</color>
+    <color name="ink_surfaceContainerHigh">#EEE4DA</color>
+    <color name="ink_surfaceContainerHighest">#E8DED3</color>
+</resources>
