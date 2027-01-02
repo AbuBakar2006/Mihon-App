@@ -2,9 +2,10 @@ package mihon.feature.migration.list.components
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
+import tachiyomi.presentation.core.components.material.DialogDismissButton
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -43,7 +44,7 @@ fun MigrationMangaDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onMigrate) {
+            DialogConfirmButton(onClick = onMigrate) {
                 Text(
                     text = stringResource(
                         resource = if (copy) {
@@ -56,7 +57,7 @@ fun MigrationMangaDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            DialogDismissButton(onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.migrationListScreen_migrateDialog_cancelLabel))
             }
         },

@@ -69,7 +69,8 @@ import tachiyomi.domain.backup.service.BackupPreferences
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.storage.service.StoragePreferences
 import tachiyomi.i18n.MR
-import tachiyomi.presentation.core.components.material.TextButton
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
+import tachiyomi.presentation.core.components.material.DialogDismissButton
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
 
@@ -442,7 +443,7 @@ data object SettingsDataScreen : SearchableSettings {
                 }
             },
             confirmButton = {
-                TextButton(
+                DialogConfirmButton(
                     onClick = {
                         onConfirm(
                             ExportOptions(
@@ -458,7 +459,7 @@ data object SettingsDataScreen : SearchableSettings {
                 }
             },
             dismissButton = {
-                TextButton(onClick = onDismissRequest) {
+                DialogDismissButton(onClick = onDismissRequest) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
             },

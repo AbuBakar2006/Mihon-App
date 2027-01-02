@@ -1,6 +1,7 @@
 package eu.kanade.presentation.manga.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -30,7 +31,9 @@ import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.CheckBoxOutlineBlank
 import mihon.icons.materialsymbols.roundedfilled.DisabledByDefault
 import tachiyomi.i18n.MR
-import tachiyomi.presentation.core.components.material.TextButton
+import tachiyomi.presentation.core.components.LocalExpressiveUi
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
+import tachiyomi.presentation.core.components.material.DialogDismissButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -124,25 +127,25 @@ fun ScanlatorFilterDialog(
         ),
         confirmButton = {
             if (sortedAvailableScanlators.isEmpty()) {
-                TextButton(onClick = onDismissRequest) {
+                DialogDismissButton(onClick = onDismissRequest) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
             } else {
-                FlowRow {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(if (LocalExpressiveUi.current) 8.dp else 0.dp)) {
                     if (mutableExcludedScanlators.isEmpty()) {
-                        TextButton(onClick = { mutableExcludedScanlators.addAll(availableScanlators) }) {
+                        DialogDismissButton(onClick = { mutableExcludedScanlators.addAll(availableScanlators) }) {
                             Text(text = stringResource(MR.strings.action_select_all))
                         }
                     } else {
-                        TextButton(onClick = mutableExcludedScanlators::clear) {
+                        DialogDismissButton(onClick = mutableExcludedScanlators::clear) {
                             Text(text = stringResource(MR.strings.action_reset))
                         }
                     }
                     Spacer(modifier = Modifier.weight(1f))
-                    TextButton(onClick = onDismissRequest) {
+                    DialogDismissButton(onClick = onDismissRequest) {
                         Text(text = stringResource(MR.strings.action_cancel))
                     }
-                    TextButton(
+                    DialogConfirmButton(
                         onClick = {
                             onConfirm(mutableExcludedScanlators.toSet())
                             onDismissRequest()

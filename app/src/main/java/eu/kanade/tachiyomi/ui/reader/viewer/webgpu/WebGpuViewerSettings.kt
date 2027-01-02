@@ -72,6 +72,7 @@ import tachiyomi.presentation.core.components.HeadingItem
 import tachiyomi.presentation.core.components.SettingsChipRow
 import tachiyomi.presentation.core.components.SettingsItemsPaddings
 import tachiyomi.presentation.core.components.SliderItem
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
@@ -337,7 +338,7 @@ private fun rememberShaderPicker(pref: Preference<List<WebGpuShader>>, sampler: 
         AlertDialog(
             onDismissRequest = { error = null },
             confirmButton = {
-                TextButton(onClick = { error = null }) {
+                DialogConfirmButton(onClick = { error = null }) {
                     Text(stringResource(MR.strings.action_ok))
                 }
             },

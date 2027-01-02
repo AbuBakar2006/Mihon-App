@@ -10,7 +10,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -41,6 +40,8 @@ import mihon.feature.common.utils.getLabel
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.LabeledCheckbox
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
+import tachiyomi.presentation.core.components.material.DialogDismissButton
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
@@ -92,7 +93,7 @@ internal fun MigrateMangaDialog(
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
             ) {
-                TextButton(
+                DialogDismissButton(
                     onClick = {
                         onDismissRequest()
                         onClickTitle()
@@ -103,7 +104,7 @@ internal fun MigrateMangaDialog(
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                TextButton(
+                DialogDismissButton(
                     onClick = {
                         scope.launch(Dispatchers.IO) {
                             viewModel.migrateManga(replace = false)
@@ -113,7 +114,7 @@ internal fun MigrateMangaDialog(
                 ) {
                     Text(text = stringResource(MR.strings.copy))
                 }
-                TextButton(
+                DialogConfirmButton(
                     onClick = {
                         scope.launch(Dispatchers.IO) {
                             viewModel.migrateManga(replace = true)
