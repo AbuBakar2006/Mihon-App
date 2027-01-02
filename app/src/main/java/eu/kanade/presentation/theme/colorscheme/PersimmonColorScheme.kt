@@ -7,15 +7,15 @@ import androidx.compose.ui.graphics.Color
 internal object PersimmonColorScheme : BaseColorScheme() {
 
     override val darkScheme = darkColorScheme(
-        primary = Color(0xFFFFB692),
-        onPrimary = Color(0xFF562000),
-        primaryContainer = Color(0xFF793000),
-        onPrimaryContainer = Color(0xFFFFDBCB),
-        inversePrimary = Color(0xFF9F4200),
-        secondary = Color(0xFFFFB692), // Unread badge
-        onSecondary = Color(0xFF562000), // Unread badge text
-        secondaryContainer = Color(0xFF793000), // Navigation bar selector pill & progress indicator (remaining)
-        onSecondaryContainer = Color(0xFFFFDBCB), // Navigation bar selector icon
+        primary = Color(0xFFFF903D),
+        onPrimary = Color(0xFF341100),
+        primaryContainer = Color(0xFFFF903D),
+        onPrimaryContainer = Color(0xFF341100),
+        inversePrimary = Color(0xFFA64C00),
+        secondary = Color(0xFFFF903D), // Unread badge
+        onSecondary = Color(0xFF341100), // Unread badge text
+        secondaryContainer = Color(0xFFA64C00), // Navigation bar selector pill & progress indicator (remaining)
+        onSecondaryContainer = Color(0xFFFFFFFF), // Navigation bar selector icon
         tertiary = Color(0xFF72D6D4), // Downloaded badge
         onTertiary = Color(0xFF1A120D), // Downloaded badge text
         tertiaryContainer = Color(0xFF00504F),
@@ -26,7 +26,7 @@ internal object PersimmonColorScheme : BaseColorScheme() {
         onSurface = Color(0xFFF0DFD7),
         surfaceVariant = Color(0xFF281D18), // Navigation bar background (ThemePrefWidget)
         onSurfaceVariant = Color(0xFFD7C3B8),
-        surfaceTint = Color(0xFFFFB692),
+        surfaceTint = Color(0xFFFF903D),
         inverseSurface = Color(0xFFF0DFD7),
         inverseOnSurface = Color(0xFF1A120D),
         outline = Color(0xFFA29086),
@@ -39,14 +39,14 @@ internal object PersimmonColorScheme : BaseColorScheme() {
     )
 
     override val lightScheme = lightColorScheme(
-        primary = Color(0xFF9F4200),
+        primary = Color(0xFFA64C00),
         onPrimary = Color(0xFFFFFFFF),
-        primaryContainer = Color(0xFFFFDBCB),
+        primaryContainer = Color(0xFFFF903D),
         onPrimaryContainer = Color(0xFF341100),
-        inversePrimary = Color(0xFFFFB692),
-        secondary = Color(0xFF9F4200), // Unread badge
+        inversePrimary = Color(0xFFFF903D),
+        secondary = Color(0xFFA64C00), // Unread badge
         onSecondary = Color(0xFFFFFFFF), // Unread badge text
-        secondaryContainer = Color(0xFFFFDBCB), // Navigation bar selector pill & progress indicator (remaining)
+        secondaryContainer = Color(0xFFFF903D), // Navigation bar selector pill & progress indicator (remaining)
         onSecondaryContainer = Color(0xFF341100), // Navigation bar selector icon
         tertiary = Color(0xFF006A68), // Downloaded badge
         onTertiary = Color(0xFFFFFFFF), // Downloaded badge text
@@ -58,7 +58,7 @@ internal object PersimmonColorScheme : BaseColorScheme() {
         onSurface = Color(0xFF221A15),
         surfaceVariant = Color(0xFFFFEADF), // Navigation bar background (ThemePrefWidget)
         onSurfaceVariant = Color(0xFF52443C),
-        surfaceTint = Color(0xFF9F4200),
+        surfaceTint = Color(0xFFA64C00),
         inverseSurface = Color(0xFF221A15),
         inverseOnSurface = Color(0xFFFFF8F5),
         outline = Color(0xFF87776E),

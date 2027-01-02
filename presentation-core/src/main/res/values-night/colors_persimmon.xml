@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="persimmon_primary">#FFB692</color>
-    <color name="persimmon_onPrimary">#562000</color>
-    <color name="persimmon_primaryContainer">#793000</color>
-    <color name="persimmon_onPrimaryContainer">#FFDBCB</color>
-    <color name="persimmon_inversePrimary">#9F4200</color>
-    <color name="persimmon_secondary">#FFB692</color>
-    <color name="persimmon_onSecondary">#562000</color>
-    <color name="persimmon_secondaryContainer">#793000</color>
-    <color name="persimmon_onSecondaryContainer">#FFDBCB</color>
+    <color name="persimmon_primary">#FF903D</color>
+    <color name="persimmon_onPrimary">#341100</color>
+    <color name="persimmon_primaryContainer">#FF903D</color>
+    <color name="persimmon_onPrimaryContainer">#341100</color>
+    <color name="persimmon_inversePrimary">#A64C00</color>
+    <color name="persimmon_secondary">#FF903D</color>
+    <color name="persimmon_onSecondary">#341100</color>
+    <color name="persimmon_secondaryContainer">#A64C00</color>
+    <color name="persimmon_onSecondaryContainer">#FFFFFF</color>
     <color name="persimmon_tertiary">#72D6D4</color>
     <color name="persimmon_onTertiary">#1A120D</color>
     <color name="persimmon_tertiaryContainer">#00504F</color>
@@ -19,7 +19,7 @@
     <color name="persimmon_onSurface">#F0DFD7</color>
     <color name="persimmon_surfaceVariant">#281D18</color>
     <color name="persimmon_onSurfaceVariant">#D7C3B8</color>
-    <color name="persimmon_surfaceTint">#FFB692</color>
+    <color name="persimmon_surfaceTint">#FF903D</color>
     <color name="persimmon_inverseSurface">#F0DFD7</color>
     <color name="persimmon_inverseOnSurface">#1A120D</color>
     <color name="persimmon_outline">#A29086</color>
