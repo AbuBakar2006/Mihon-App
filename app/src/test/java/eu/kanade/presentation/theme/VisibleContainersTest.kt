@@ -35,4 +35,15 @@ class VisibleContainersTest {
         colorScheme.surfaceContainerHigh shouldBe Color(0xFF282828)
         colorScheme.surfaceContainerHighest shouldBe Color(0xFF343434)
     }
+
+    @Test
+    fun `uses gray containers in pure black dark mode`() {
+        val colorScheme = TachiyomiColorScheme
+            .getColorScheme(isDark = true, isAmoled = true, overrideDarkSurfaceContainers = true)
+            .withVisibleContainers()
+
+        colorScheme.surfaceContainer shouldBe Color(0xFF1C1C1C)
+        colorScheme.surfaceContainerHigh shouldBe Color(0xFF282828)
+        colorScheme.surfaceContainerHighest shouldBe Color(0xFF343434)
+    }
 }

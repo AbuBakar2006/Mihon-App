@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import eu.kanade.domain.ui.model.AppDesign
 import eu.kanade.domain.ui.model.AppTheme
+import eu.kanade.presentation.theme.colorscheme.AmoledSurfaceContainer
 import eu.kanade.presentation.theme.colorscheme.BaseColorScheme
 import eu.kanade.presentation.theme.colorscheme.CatppuccinColorScheme
 import eu.kanade.presentation.theme.colorscheme.GreenAppleColorScheme
@@ -123,8 +124,8 @@ fun FullCoverTheme(
  * themes give them almost the same color.
  */
 internal fun ColorScheme.withVisibleContainers(): ColorScheme {
-    // Monochrome has one color for the page and everything on it
-    if (surfaceContainerHigh == background) {
+    // Monochrome has one color for the page and everything on it, and pure black dark mode almost does
+    if (surfaceContainerHigh == background || surfaceContainer == AmoledSurfaceContainer) {
         val isDark = background.luminance() < 0.5f
         return copy(
             surfaceContainer = if (isDark) Color(0xFF1C1C1C) else Color(0xFFEFEFEF),
