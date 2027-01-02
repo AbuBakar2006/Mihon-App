@@ -60,7 +60,9 @@ import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.MoreVert
 import mihon.icons.materialsymbols.roundedfilled.VisibilityOff
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.LocalSheetOpened
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.i18n.stringResource
 import java.time.format.DateTimeFormatter
 
@@ -79,6 +81,7 @@ fun TrackInfoDialogHome(
     onCopyLink: (TrackItem) -> Unit,
     onTogglePrivate: (TrackItem) -> Unit,
 ) {
+    val expressive = LocalExpressiveUi.current
     val timeZone = TimeZoneContext.System.currentTimeZone()
     Column(
         modifier = Modifier
@@ -87,8 +90,14 @@ fun TrackInfoDialogHome(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
             .windowInsetsPadding(WindowInsets.systemBars),
-        verticalArrangement = Arrangement.spacedBy(24.dp),
+        verticalArrangement = Arrangement.spacedBy(if (expressive) 12.dp else 24.dp),
     ) {
+        if (expressive) {
+            Text(
+                text = stringResource(MR.strings.manga_tracking_tab),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+        }
         trackItems.forEach { item ->
             if (item.track != null) {
                 val supportsScoring = item.tracker.getScoreList().isNotEmpty()
@@ -169,7 +178,16 @@ private fun TrackInfoItem(
     onTogglePrivate: (() -> Unit)?,
 ) {
     val context = LocalContext.current
-    Column {
+    val expressive = LocalExpressiveUi.current
+    Column(
+        modifier = if (expressive) {
+            Modifier
+                .groupedItem(isFirst = true, isLast = true, horizontalPadding = 0.dp)
+                .padding(14.dp)
+        } else {
+            Modifier
+        },
+    ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -217,7 +235,7 @@ private fun TrackInfoItem(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
-            VerticalDivider()
+            if (!expressive) VerticalDivider()
             TrackInfoItemMenu(
                 onOpenInBrowser = onOpenInBrowser,
                 onRemoved = onRemoved,
@@ -228,28 +246,33 @@ private fun TrackInfoItem(
         }
 
         Box(
-            modifier = Modifier
-                .padding(top = 12.dp)
-                .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-                .padding(8.dp)
-                .clip(RoundedCornerShape(6.dp)),
+            modifier = if (expressive) {
+                Modifier.padding(top = 12.dp)
+            } else {
+                Modifier
+                    .padding(top = 12.dp)
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    .padding(8.dp)
+                    .clip(RoundedCornerShape(6.dp))
+            },
         ) {
-            Column {
-                Row(modifier = Modifier.height(IntrinsicSize.Min)) {
+            val tileSpacing = Arrangement.spacedBy(if (expressive) 8.dp else 0.dp)
+            Column(verticalArrangement = tileSpacing) {
+                Row(modifier = Modifier.height(IntrinsicSize.Min), horizontalArrangement = tileSpacing) {
                     TrackDetailsItem(
                         modifier = Modifier.weight(1f),
                         text = status?.let { stringResource(it) } ?: "",
                         onClick = onStatusClick,
                     )
-                    VerticalDivider()
+                    if (!expressive) VerticalDivider()
                     TrackDetailsItem(
                         modifier = Modifier.weight(1f),
                         text = chapters,
                         onClick = onChaptersClick,
                     )
                     if (onScoreClick != null) {
-                        VerticalDivider()
+                        if (!expressive) VerticalDivider()
                         TrackDetailsItem(
                             modifier = Modifier.weight(1f),
                             text = score,
@@ -260,15 +283,15 @@ private fun TrackInfoItem(
                 }
 
                 if (onStartDateClick != null && onEndDateClick != null) {
-                    HorizontalDivider()
-                    Row(modifier = Modifier.height(IntrinsicSize.Min)) {
+                    if (!expressive) HorizontalDivider()
+                    Row(modifier = Modifier.height(IntrinsicSize.Min), horizontalArrangement = tileSpacing) {
                         TrackDetailsItem(
                             modifier = Modifier.weight(1F),
                             text = startDate,
                             placeholder = stringResource(MR.strings.track_started_reading_date),
                             onClick = onStartDateClick,
                         )
-                        VerticalDivider()
+                        if (!expressive) VerticalDivider()
                         TrackDetailsItem(
                             modifier = Modifier.weight(1F),
                             text = endDate,
@@ -293,6 +316,15 @@ private fun TrackDetailsItem(
 ) {
     Box(
         modifier = modifier
+            .then(
+                if (LocalExpressiveUi.current) {
+                    Modifier
+                        .clip(MaterialTheme.shapes.small)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                } else {
+                    Modifier
+                },
+            )
             .clickable(onClick = onClick)
             .fillMaxHeight()
             .padding(12.dp),
@@ -315,6 +347,13 @@ private fun TrackInfoItemEmpty(
     onNewSearch: () -> Unit,
 ) {
     Row(
+        modifier = if (LocalExpressiveUi.current) {
+            Modifier
+                .groupedItem(isFirst = true, isLast = true, horizontalPadding = 0.dp)
+                .padding(14.dp)
+        } else {
+            Modifier
+        },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         TrackLogoIcon(tracker)

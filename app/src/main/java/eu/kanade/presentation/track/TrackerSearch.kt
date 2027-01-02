@@ -35,7 +35,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -65,6 +64,7 @@ import androidx.compose.ui.text.toLowerCase
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
+import eu.kanade.presentation.components.AppBarIconButton
 import eu.kanade.presentation.components.DropdownMenu
 import eu.kanade.presentation.manga.components.MangaCover
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
@@ -110,7 +110,7 @@ fun TrackerSearch(
             Column {
                 TopAppBar(
                     navigationIcon = {
-                        IconButton(onClick = onDismissRequest) {
+                        AppBarIconButton(onClick = onDismissRequest) {
                             Icon(
                                 imageVector = MaterialSymbols.AutoMirroredRounded.ArrowBack,
                                 contentDescription = null,
@@ -145,7 +145,7 @@ fun TrackerSearch(
                     },
                     actions = {
                         if (state.text.isNotEmpty()) {
-                            IconButton(
+                            AppBarIconButton(
                                 onClick = {
                                     state.clearText()
                                     focusRequester.requestFocus()
