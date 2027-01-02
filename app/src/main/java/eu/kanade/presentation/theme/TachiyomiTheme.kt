@@ -28,6 +28,7 @@ import eu.kanade.presentation.theme.colorscheme.CatppuccinColorScheme
 import eu.kanade.presentation.theme.colorscheme.EmberColorScheme
 import eu.kanade.presentation.theme.colorscheme.GreenAppleColorScheme
 import eu.kanade.presentation.theme.colorscheme.InkColorScheme
+import eu.kanade.presentation.theme.colorscheme.JadeColorScheme
 import eu.kanade.presentation.theme.colorscheme.LavenderColorScheme
 import eu.kanade.presentation.theme.colorscheme.MatchaColorScheme
 import eu.kanade.presentation.theme.colorscheme.MidnightDuskColorScheme
@@ -224,6 +225,7 @@ private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.YUZU to YuzuColorScheme,
     AppTheme.AMBER to AmberColorScheme,
     AppTheme.MATCHA to MatchaColorScheme,
+    AppTheme.JADE to JadeColorScheme,
     AppTheme.PLUM to PlumColorScheme,
     AppTheme.BENTO to BentoColorScheme,
     AppTheme.SUNSET to SunsetColorScheme,

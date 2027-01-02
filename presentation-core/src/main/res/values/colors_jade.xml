@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jade_primary">#0E6B4F</color>
+    <color name="jade_onPrimary">#FFFFFF</color>
+    <color name="jade_primaryContainer">#BFE3D3</color>
+    <color name="jade_onPrimaryContainer">#07382A</color>
+    <color name="jade_inversePrimary">#8FD6B8</color>
+    <color name="jade_secondary">#0E6B4F</color>
+    <color name="jade_onSecondary">#FFFFFF</color>
+    <color name="jade_secondaryContainer">#BFE3D3</color>
+    <color name="jade_onSecondaryContainer">#07382A</color>
+    <color name="jade_tertiary">#2A5C78</color>
+    <color name="jade_onTertiary">#FFFFFF</color>
+    <color name="jade_tertiaryContainer">#CBE6F5</color>
+    <color name="jade_onTertiaryContainer">#0A2F40</color>
+    <color name="jade_background">#FFFFFF</color>
+    <color name="jade_onBackground">#141A17</color>
+    <color name="jade_surface">#FFFFFF</color>
+    <color name="jade_onSurface">#141A17</color>
+    <color name="jade_surfaceVariant">#EEF2EF</color>
+    <color name="jade_onSurfaceVariant">#46544D</color>
+    <color name="jade_surfaceTint">#0E6B4F</color>
+    <color name="jade_inverseSurface">#141A17</color>
+    <color name="jade_inverseOnSurface">#FFFFFF</color>
+    <color name="jade_outline">#6F7D75</color>
+    <color name="jade_surfaceContainerLowest">#FFFFFF</color>
+    <color name="jade_surfaceContainerLow">#F6F8F6</color>
+    <color name="jade_surfaceContainer">#EEF2EF</color>
+    <color name="jade_surfaceContainerHigh">#E3EBE6</color>
+    <color name="jade_surfaceContainerHighest">#DCE5DF</color>
+</resources>

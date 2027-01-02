@@ -707,6 +707,38 @@
         <item name="colorSurfaceContainerLowest">@color/matcha_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Jade">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/jade_primary</item>
+        <item name="colorOnPrimary">@color/jade_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/jade_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/jade_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/jade_inversePrimary</item>
+        <item name="colorSecondary">@color/jade_secondary</item>
+        <item name="colorOnSecondary">@color/jade_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/jade_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/jade_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/jade_tertiary</item>
+        <item name="colorOnTertiary">@color/jade_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/jade_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/jade_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/jade_background</item>
+        <item name="colorOnBackground">@color/jade_onBackground</item>
+        <item name="colorSurface">@color/jade_surface</item>
+        <item name="colorOnSurface">@color/jade_onSurface</item>
+        <item name="colorSurfaceVariant">@color/jade_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/jade_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/jade_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/jade_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/jade_inverseOnSurface</item>
+        <item name="colorOutline">@color/jade_outline</item>
+        <item name="colorSurfaceContainer">@color/jade_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/jade_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/jade_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/jade_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/jade_surfaceContainerLowest</item>
+    </style>
+
     <style name="Theme.Tachiyomi.Plum">
         <!-- Theme Colors -->
         <item name="colorPrimary">@color/plum_primary</item>
