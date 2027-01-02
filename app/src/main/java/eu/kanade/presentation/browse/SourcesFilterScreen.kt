@@ -2,7 +2,7 @@ package eu.kanade.presentation.browse
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Checkbox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -15,6 +15,7 @@ import eu.kanade.tachiyomi.util.system.LocaleHelper
 import tachiyomi.domain.source.model.Source
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
@@ -68,20 +69,24 @@ private fun SourcesFilterContent(
                 contentType = "source-filter-header",
             ) {
                 SourcesFilterHeader(
-                    modifier = Modifier.animateItem(),
+                    modifier = Modifier
+                        .animateItem()
+                        .groupedItem(isFirst = true, isLast = !enabled || sources.isEmpty()),
                     language = language,
                     enabled = enabled,
                     onClickItem = onClickLanguage,
                 )
             }
             if (enabled) {
-                items(
+                itemsIndexed(
                     items = sources,
-                    key = { "source-filter-${it.key()}" },
-                    contentType = { "source-filter-item" },
-                ) { source ->
+                    key = { _, it -> "source-filter-${it.key()}" },
+                    contentType = { _, _ -> "source-filter-item" },
+                ) { index, source ->
                     SourcesFilterItem(
-                        modifier = Modifier.animateItem(),
+                        modifier = Modifier
+                            .animateItem()
+                            .groupedItem(isFirst = false, isLast = index == sources.lastIndex),
                         source = source,
                         enabled = "${source.id}" !in state.disabledSources,
                         onClickItem = onClickSource,

@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -68,6 +68,9 @@ import mihon.icons.materialsymbols.rounded.VerifiedUser
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
+import tachiyomi.presentation.core.components.groupedItem
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
+import tachiyomi.presentation.core.components.material.DialogDismissButton
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.components.material.topSmallPaddingValues
@@ -209,13 +212,15 @@ private fun ExtensionContent(
                 }
             }
 
-            items(
+            itemsIndexed(
                 items = items,
-                contentType = { "item" },
-                key = { it.key },
-            ) { item ->
+                contentType = { _, _ -> "item" },
+                key = { _, it -> it.key },
+            ) { index, item ->
                 ExtensionItem(
-                    modifier = Modifier.animateItem(),
+                    modifier = Modifier
+                        .animateItem()
+                        .groupedItem(isFirst = index == 0, isLast = index == items.lastIndex),
                     item = item,
                     onClickItem = {
                         when (it) {
@@ -608,12 +613,12 @@ private fun ExtensionNotLoadedDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismissRequest) {
+            DialogConfirmButton(onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },
         dismissButton = {
-            TextButton(onClick = onClickUninstall) {
+            DialogDismissButton(onClick = onClickUninstall) {
                 Text(text = stringResource(MR.strings.ext_uninstall))
             }
         },
@@ -635,12 +640,12 @@ private fun ExtensionTrustDialog(
             Text(text = stringResource(MR.strings.untrusted_extension_message))
         },
         confirmButton = {
-            TextButton(onClick = onClickConfirm) {
+            DialogConfirmButton(onClick = onClickConfirm) {
                 Text(text = stringResource(MR.strings.ext_trust))
             }
         },
         dismissButton = {
-            TextButton(onClick = onClickDismiss) {
+            DialogDismissButton(onClick = onClickDismiss) {
                 Text(text = stringResource(MR.strings.ext_uninstall))
             }
         },
@@ -660,7 +665,7 @@ fun UnsupportedExtensionDialog(
             Text(text = stringResource(MR.strings.ext_unsupported_install_message))
         },
         confirmButton = {
-            TextButton(onClick = onDismissRequest) {
+            DialogConfirmButton(onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_ok))
             }
         },

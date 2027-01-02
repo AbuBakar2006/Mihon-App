@@ -8,12 +8,12 @@ import android.view.WindowManager
 import android.widget.EditText
 import android.widget.LinearLayout
 import androidx.appcompat.widget.AppCompatButton
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -65,6 +65,9 @@ import mihon.app.di.appGraph
 import mihon.core.navigation.LocalNavigator
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.ScrollbarLazyColumn
+import tachiyomi.presentation.core.components.groupedItem
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
+import tachiyomi.presentation.core.components.material.DialogDismissButton
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
@@ -108,7 +111,20 @@ fun SourcePreferencesScreen(sourceId: Long) {
     ) { contentPadding ->
         val items = remember(preferenceScreen.version) { preferenceScreen.items() }
         ScrollbarLazyColumn(contentPadding = contentPadding) {
-            items(items) { PreferenceRow(it) }
+            itemsIndexed(items) { index, item ->
+                if (item.preference is PreferenceGroup) {
+                    PreferenceRow(item)
+                } else {
+                    Box(
+                        modifier = Modifier.groupedItem(
+                            isFirst = items.getOrNull(index - 1).let { it == null || it.preference is PreferenceGroup },
+                            isLast = items.getOrNull(index + 1).let { it == null || it.preference is PreferenceGroup },
+                        ),
+                    ) {
+                        PreferenceRow(item)
+                    }
+                }
+            }
         }
     }
 
@@ -340,7 +356,7 @@ private fun EditTextPreferenceDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            DialogConfirmButton(
                 enabled = confirmEnabled,
                 onClick = {
                     val value = editText?.text?.toString()
@@ -354,7 +370,7 @@ private fun EditTextPreferenceDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismissRequest) {
+            DialogDismissButton(onClick = onDismissRequest) {
                 Text(text = stringResource(MR.strings.action_cancel))
             }
         },
