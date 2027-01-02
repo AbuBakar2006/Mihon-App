@@ -46,7 +46,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Look up an entry on a tracker by the ID its source gives instead of its title, and find duplicates by that ID ([@AntsyLich](https://github.com/AntsyLich))
 - Use the other titles of an entry in the duplicate check ([@AntsyLich](https://github.com/AntsyLich))
 - Use the other titles of an entry in migration ([@AntsyLich](https://github.com/AntsyLich))
-- Add the themes Ink and Persimmon ([@AbuBakar2006](https://github.com/AbuBakar2006))
+- Add the themes Ink, Persimmon and Yuzu ([@AbuBakar2006](https://github.com/AbuBakar2006))
 
 ### Changed
 - Use a new decoder for images Android can't decode itself, like AVIF, JPEG XL and HEIF, and support JPEG 2000 images ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3786](https://github.com/mihonapp/mihon/pull/3786))

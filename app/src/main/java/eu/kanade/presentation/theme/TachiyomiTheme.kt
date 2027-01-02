@@ -26,6 +26,7 @@ import eu.kanade.presentation.theme.colorscheme.TidalWaveColorScheme
 import eu.kanade.presentation.theme.colorscheme.TokyoNightColorScheme
 import eu.kanade.presentation.theme.colorscheme.YinYangColorScheme
 import eu.kanade.presentation.theme.colorscheme.YotsubaColorScheme
+import eu.kanade.presentation.theme.colorscheme.YuzuColorScheme
 import mihon.app.di.appGraph
 
 @Composable
@@ -106,4 +107,5 @@ private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.YOTSUBA to YotsubaColorScheme,
     AppTheme.INK to InkColorScheme,
     AppTheme.PERSIMMON to PersimmonColorScheme,
+    AppTheme.YUZU to YuzuColorScheme,
 )

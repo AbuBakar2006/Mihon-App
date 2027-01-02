@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="yuzu_primary">#FFD659</color>
+    <color name="yuzu_onPrimary">#281E01</color>
+    <color name="yuzu_primaryContainer">#5D4900</color>
+    <color name="yuzu_onPrimaryContainer">#FFE6A6</color>
+    <color name="yuzu_inversePrimary">#241F11</color>
+    <color name="yuzu_secondary">#FFD659</color>
+    <color name="yuzu_onSecondary">#281E01</color>
+    <color name="yuzu_secondaryContainer">#5D4900</color>
+    <color name="yuzu_onSecondaryContainer">#FFE6A6</color>
+    <color name="yuzu_tertiary">#A9C7FF</color>
+    <color name="yuzu_onTertiary">#16130D</color>
+    <color name="yuzu_tertiaryContainer">#00468B</color>
+    <color name="yuzu_onTertiaryContainer">#D6E3FF</color>
+    <color name="yuzu_background">#16130D</color>
+    <color name="yuzu_onBackground">#E9E1D6</color>
+    <color name="yuzu_surface">#16130D</color>
+    <color name="yuzu_onSurface">#E9E1D6</color>
+    <color name="yuzu_surfaceVariant">#231F17</color>
+    <color name="yuzu_onSurfaceVariant">#CEC5B7</color>
+    <color name="yuzu_surfaceTint">#FFD659</color>
+    <color name="yuzu_inverseSurface">#E9E1D6</color>
+    <color name="yuzu_inverseOnSurface">#16130D</color>
+    <color name="yuzu_outline">#9A9285</color>
+    <color name="yuzu_surfaceContainerLowest">#0F0D09</color>
+    <color name="yuzu_surfaceContainerLow">#1C1912</color>
+    <color name="yuzu_surfaceContainer">#231F17</color>
+    <color name="yuzu_surfaceContainerHigh">#312C20</color>
+    <color name="yuzu_surfaceContainerHighest">#3B3526</color>
+</resources>

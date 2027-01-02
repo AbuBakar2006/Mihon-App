@@ -547,6 +547,38 @@
         <item name="colorSurfaceContainerLowest">@color/persimmon_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Yuzu">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/yuzu_primary</item>
+        <item name="colorOnPrimary">@color/yuzu_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/yuzu_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/yuzu_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/yuzu_inversePrimary</item>
+        <item name="colorSecondary">@color/yuzu_secondary</item>
+        <item name="colorOnSecondary">@color/yuzu_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/yuzu_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/yuzu_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/yuzu_tertiary</item>
+        <item name="colorOnTertiary">@color/yuzu_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/yuzu_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/yuzu_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/yuzu_background</item>
+        <item name="colorOnBackground">@color/yuzu_onBackground</item>
+        <item name="colorSurface">@color/yuzu_surface</item>
+        <item name="colorOnSurface">@color/yuzu_onSurface</item>
+        <item name="colorSurfaceVariant">@color/yuzu_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/yuzu_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/yuzu_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/yuzu_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/yuzu_inverseOnSurface</item>
+        <item name="colorOutline">@color/yuzu_outline</item>
+        <item name="colorSurfaceContainer">@color/yuzu_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/yuzu_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/yuzu_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/yuzu_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/yuzu_surfaceContainerLowest</item>
+    </style>
+
     <!--== Nord Theme ==-->
     <style name="Theme.Tachiyomi.Nord">
         <!-- Theme Colors -->
