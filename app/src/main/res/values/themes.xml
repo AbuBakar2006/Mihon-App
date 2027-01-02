@@ -515,6 +515,38 @@
         <item name="colorSurfaceContainerLowest">@color/ink_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Persimmon">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/persimmon_primary</item>
+        <item name="colorOnPrimary">@color/persimmon_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/persimmon_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/persimmon_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/persimmon_inversePrimary</item>
+        <item name="colorSecondary">@color/persimmon_secondary</item>
+        <item name="colorOnSecondary">@color/persimmon_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/persimmon_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/persimmon_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/persimmon_tertiary</item>
+        <item name="colorOnTertiary">@color/persimmon_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/persimmon_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/persimmon_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/persimmon_background</item>
+        <item name="colorOnBackground">@color/persimmon_onBackground</item>
+        <item name="colorSurface">@color/persimmon_surface</item>
+        <item name="colorOnSurface">@color/persimmon_onSurface</item>
+        <item name="colorSurfaceVariant">@color/persimmon_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/persimmon_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/persimmon_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/persimmon_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/persimmon_inverseOnSurface</item>
+        <item name="colorOutline">@color/persimmon_outline</item>
+        <item name="colorSurfaceContainer">@color/persimmon_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/persimmon_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/persimmon_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/persimmon_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/persimmon_surfaceContainerLowest</item>
+    </style>
+
     <!--== Nord Theme ==-->
     <style name="Theme.Tachiyomi.Nord">
         <!-- Theme Colors -->

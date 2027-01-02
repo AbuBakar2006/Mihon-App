@@ -42,4 +42,5 @@ private val themeResources: Map<AppTheme, Int> = mapOf(
     AppTheme.YOTSUBA to R.style.Theme_Tachiyomi_Yotsuba,
     AppTheme.TIDAL_WAVE to R.style.Theme_Tachiyomi_TidalWave,
     AppTheme.INK to R.style.Theme_Tachiyomi_Ink,
+    AppTheme.PERSIMMON to R.style.Theme_Tachiyomi_Persimmon,
 )
