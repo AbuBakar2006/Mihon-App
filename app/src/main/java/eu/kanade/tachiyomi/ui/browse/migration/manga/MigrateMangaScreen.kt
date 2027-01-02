@@ -4,7 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SmallExtendedFloatingActionButton
@@ -30,6 +30,7 @@ import mihon.icons.materialsymbols.automirroredrounded.ArrowForward
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
@@ -130,8 +131,9 @@ private fun MigrateMangaContent(
         state = lazyListState,
         contentPadding = contentPadding,
     ) {
-        items(state.titles) { manga ->
+        itemsIndexed(state.titles) { index, manga ->
             MigrateMangaItem(
+                modifier = Modifier.groupedItem(isFirst = index == 0, isLast = index == state.titles.lastIndex),
                 manga = manga,
                 isSelected = manga.id in state.selection,
                 onClickItem = onClickItem,

@@ -3,7 +3,9 @@ package mihon.feature.migration.config
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -67,11 +69,13 @@ import tachiyomi.domain.source.model.legacyLang
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.Pill
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
+import tachiyomi.presentation.core.theme.header
 import tachiyomi.presentation.core.util.shouldExpandFAB
 
 @Composable
@@ -185,7 +189,11 @@ fun MigrationConfigScreen(mangaIds: List<Long>) {
                                     MR.strings.migrationConfigScreen_availableHeader
                                 },
                             ),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = if (LocalExpressiveUi.current) {
+                                MaterialTheme.typography.header
+                            } else {
+                                MaterialTheme.typography.bodyMedium
+                            },
                             modifier = Modifier
                                 .padding(MaterialTheme.padding.medium)
                                 .animateItem(),
@@ -234,9 +242,12 @@ private fun LazyItemScope.SourceItemContainer(
     key: (MigrationSource) -> Any,
     onClick: () -> Unit,
 ) {
-    val shape = remember(firstItem, lastItem) {
-        val top = if (firstItem) 12.dp else 0.dp
-        val bottom = if (lastItem) 12.dp else 0.dp
+    val expressive = LocalExpressiveUi.current
+    val shape = remember(firstItem, lastItem, expressive) {
+        val outer = if (expressive) 20.dp else 12.dp
+        val inner = if (expressive) 6.dp else 0.dp
+        val top = if (firstItem) outer else inner
+        val bottom = if (lastItem) outer else inner
         RoundedCornerShape(top, top, bottom, bottom)
     }
 
@@ -261,7 +272,9 @@ private fun LazyItemScope.SourceItemContainer(
         }
     }
 
-    if (!lastItem) {
+    if (expressive) {
+        Spacer(modifier = Modifier.height(3.dp))
+    } else if (!lastItem) {
         HorizontalDivider(modifier = Modifier.padding(horizontal = MaterialTheme.padding.medium))
     }
 }
