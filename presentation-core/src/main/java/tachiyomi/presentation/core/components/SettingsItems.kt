@@ -364,7 +364,11 @@ fun TriStateItem(
             } else {
                 when (onClick) {
                     null -> MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA)
-                    else -> MaterialTheme.colorScheme.primary
+                    else -> if (LocalExpressiveUi.current && state == TriState.ENABLED_NOT) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.primary
+                    }
                 }
             },
         )
