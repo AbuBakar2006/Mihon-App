@@ -22,6 +22,7 @@ enum class AppIcon(
     RED_SEAL(MR.strings.app_icon_red_seal, R.mipmap.ic_launcher_red_seal, "RedSeal"),
     OUTLINE(MR.strings.app_icon_outline, R.mipmap.ic_launcher_outline, "Outline"),
     OUTLINE_LIGHT(MR.strings.app_icon_outline_light, R.mipmap.ic_launcher_outline_light, "OutlineLight"),
+    TEST(MR.strings.app_icon_test, R.mipmap.ic_launcher_test, "Test"),
     ;
 
     private fun getComponent(context: Context) =

@@ -253,6 +253,7 @@
     <string name="app_icon_red_seal">Red seal</string>
     <string name="app_icon_outline">Outline</string>
     <string name="app_icon_outline_light">Outline light</string>
+    <string name="app_icon_test">Test</string>
     <string name="pref_relative_format">Relative timestamps</string>
     <!-- "Today" instead of "2023-12-31" -->
     <string name="pref_relative_format_summary">\"%1$s\" instead of \"%2$s\"</string>
