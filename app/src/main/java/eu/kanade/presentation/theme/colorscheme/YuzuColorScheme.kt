@@ -9,13 +9,13 @@ internal object YuzuColorScheme : BaseColorScheme() {
     override val darkScheme = darkColorScheme(
         primary = Color(0xFFFFD659),
         onPrimary = Color(0xFF281E01),
-        primaryContainer = Color(0xFF5D4900),
-        onPrimaryContainer = Color(0xFFFFE6A6),
+        primaryContainer = Color(0xFFFFD659),
+        onPrimaryContainer = Color(0xFF241A00),
         inversePrimary = Color(0xFF241F11),
         secondary = Color(0xFFFFD659), // Unread badge
         onSecondary = Color(0xFF281E01), // Unread badge text
-        secondaryContainer = Color(0xFF5D4900), // Navigation bar selector pill & progress indicator (remaining)
-        onSecondaryContainer = Color(0xFFFFE6A6), // Navigation bar selector icon
+        secondaryContainer = Color(0xFF826100), // Navigation bar selector pill & progress indicator (remaining)
+        onSecondaryContainer = Color(0xFFFFFFFF), // Navigation bar selector icon
         tertiary = Color(0xFFA9C7FF), // Downloaded badge
         onTertiary = Color(0xFF16130D), // Downloaded badge text
         tertiaryContainer = Color(0xFF00468B),

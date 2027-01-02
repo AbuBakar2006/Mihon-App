@@ -2,13 +2,13 @@
 <resources>
     <color name="yuzu_primary">#FFD659</color>
     <color name="yuzu_onPrimary">#281E01</color>
-    <color name="yuzu_primaryContainer">#5D4900</color>
-    <color name="yuzu_onPrimaryContainer">#FFE6A6</color>
+    <color name="yuzu_primaryContainer">#FFD659</color>
+    <color name="yuzu_onPrimaryContainer">#241A00</color>
     <color name="yuzu_inversePrimary">#241F11</color>
     <color name="yuzu_secondary">#FFD659</color>
     <color name="yuzu_onSecondary">#281E01</color>
-    <color name="yuzu_secondaryContainer">#5D4900</color>
-    <color name="yuzu_onSecondaryContainer">#FFE6A6</color>
+    <color name="yuzu_secondaryContainer">#826100</color>
+    <color name="yuzu_onSecondaryContainer">#FFFFFF</color>
     <color name="yuzu_tertiary">#A9C7FF</color>
     <color name="yuzu_onTertiary">#16130D</color>
     <color name="yuzu_tertiaryContainer">#00468B</color>
