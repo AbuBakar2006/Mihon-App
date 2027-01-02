@@ -2,11 +2,20 @@ package eu.kanade.presentation.theme
 
 import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import eu.kanade.domain.ui.model.AppDesign
 import eu.kanade.domain.ui.model.AppTheme
 import eu.kanade.presentation.theme.colorscheme.BaseColorScheme
 import eu.kanade.presentation.theme.colorscheme.CatppuccinColorScheme
@@ -30,6 +39,8 @@ import eu.kanade.presentation.theme.colorscheme.YinYangColorScheme
 import eu.kanade.presentation.theme.colorscheme.YotsubaColorScheme
 import eu.kanade.presentation.theme.colorscheme.YuzuColorScheme
 import mihon.app.di.appGraph
+import tachiyomi.presentation.core.components.LocalExpressiveUi
+import tachiyomi.presentation.core.util.collectAsState
 
 @Composable
 fun TachiyomiTheme(
@@ -39,9 +50,11 @@ fun TachiyomiTheme(
 ) {
     val context = LocalContext.current
     val uiPreferences = remember { context.appGraph.uiPreferences }
+    val appDesign by remember { uiPreferences.appDesign }.collectAsState()
     BaseTachiyomiTheme(
         appTheme = appTheme ?: uiPreferences.appTheme.get(),
         isAmoled = amoled ?: uiPreferences.themeDarkAmoled.get(),
+        isExpressive = appDesign == AppDesign.EXPRESSIVE,
         content = content,
     )
 }
@@ -51,28 +64,62 @@ fun TachiyomiPreviewTheme(
     appTheme: AppTheme = AppTheme.DEFAULT,
     isAmoled: Boolean = false,
     content: @Composable () -> Unit,
-) = BaseTachiyomiTheme(appTheme, isAmoled, content)
+) = BaseTachiyomiTheme(appTheme, isAmoled, isExpressive = false, content)
 
 @Composable
 private fun BaseTachiyomiTheme(
     appTheme: AppTheme,
     isAmoled: Boolean,
+    isExpressive: Boolean,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
     val isDark = isSystemInDarkTheme()
     MaterialExpressiveTheme(
-        colorScheme = remember(appTheme, isDark, isAmoled) {
-            getThemeColorScheme(
+        colorScheme = remember(appTheme, isDark, isAmoled, isExpressive) {
+            val colorScheme = getThemeColorScheme(
                 context = context,
                 appTheme = appTheme,
                 isDark = isDark,
                 isAmoled = isAmoled,
             )
+            if (isExpressive && appTheme == AppTheme.MONOCHROME) {
+                colorScheme.withVisibleContainers(isDark)
+            } else {
+                colorScheme
+            }
         },
-        content = content,
+        shapes = if (isExpressive) ExpressiveShapes else null,
+        typography = if (isExpressive) ExpressiveTypography else null,
+    ) {
+        CompositionLocalProvider(LocalExpressiveUi provides isExpressive, content = content)
+    }
+}
+
+/**
+ * Monochrome has one color for the page and everything on it, which hides the cards and buttons of the Expressive
+ * design, as they have no outlines.
+ */
+private fun ColorScheme.withVisibleContainers(isDark: Boolean): ColorScheme = copy(
+    surfaceContainer = if (isDark) Color(0xFF1C1C1C) else Color(0xFFEFEFEF),
+    surfaceContainerHigh = if (isDark) Color(0xFF282828) else Color(0xFFE4E4E4),
+    surfaceContainerHighest = if (isDark) Color(0xFF343434) else Color(0xFFD9D9D9),
+)
+
+private val ExpressiveTypography = Typography().run {
+    copy(
+        headlineMedium = headlineMedium.copy(fontWeight = FontWeight.Bold),
+        headlineSmall = headlineSmall.copy(fontWeight = FontWeight.Bold),
     )
 }
+
+private val ExpressiveShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(32.dp),
+)
 
 private fun getThemeColorScheme(
     context: Context,

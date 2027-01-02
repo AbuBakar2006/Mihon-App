@@ -49,6 +49,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Add an option to make the navigation bar, or the side bar on tablets, and the buttons shown while selecting float over the screen (Settings → Appearance → Floating navigation bar) ([@AbuBakar2006](https://github.com/AbuBakar2006))
 - Add an option to color the page of an entry to match its cover (Settings → Appearance → Cover theme) ([@AbuBakar2006](https://github.com/AbuBakar2006))
 - Add the themes Ink, Persimmon, Yuzu, Matcha and Plum ([@AbuBakar2006](https://github.com/AbuBakar2006))
+- Add an Expressive design with bigger titles and lists grouped into cards (Settings → Appearance → Design) ([@AbuBakar2006](https://github.com/AbuBakar2006))
 - Add more app icons to choose from (Settings → Appearance → App icon) ([@AbuBakar2006](https://github.com/AbuBakar2006))
 
 ### Changed

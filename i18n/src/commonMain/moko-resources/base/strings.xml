@@ -247,6 +247,9 @@
     <string name="theme_matcha">Matcha</string>
     <string name="theme_plum">Plum</string>
     <string name="pref_dark_theme_pure_black">Pure black dark mode</string>
+    <string name="pref_app_design">Design</string>
+    <string name="app_design_classic">Classic</string>
+    <string name="app_design_expressive">Expressive</string>
     <string name="pref_manga_cover_colors">Cover theme</string>
     <string name="pref_app_icon">App icon</string>
     <string name="app_icon_expressive">Expressive</string>

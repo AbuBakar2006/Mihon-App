@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import eu.kanade.domain.ui.UiPreferences
+import eu.kanade.domain.ui.model.AppDesign
 import eu.kanade.domain.ui.model.AppIcon
 import eu.kanade.domain.ui.model.TabletUiMode
 import eu.kanade.domain.ui.model.ThemeMode
@@ -28,6 +29,7 @@ import mihon.app.di.appGraph
 import mihon.core.navigation.AppLanguageRoute
 import mihon.core.navigation.LocalNavigator
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.SelectItem
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
 import kotlin.time.Clock
@@ -66,6 +68,17 @@ data object SettingsAppearanceScreen : SearchableSettings {
         return Preference.PreferenceGroup(
             title = stringResource(MR.strings.pref_category_theme),
             preferenceItems = listOf(
+                Preference.PreferenceItem.CustomPreference(
+                    title = stringResource(MR.strings.pref_app_design),
+                ) {
+                    val appDesign by uiPreferences.appDesign.collectAsState()
+                    SelectItem(
+                        label = stringResource(MR.strings.pref_app_design),
+                        options = AppDesign.entries.map { stringResource(it.titleRes) }.toTypedArray(),
+                        selectedIndex = appDesign.ordinal,
+                        onSelect = { uiPreferences.appDesign.set(AppDesign.entries[it]) },
+                    )
+                },
                 Preference.PreferenceItem.CustomPreference(
                     title = stringResource(MR.strings.pref_app_theme),
                 ) {
