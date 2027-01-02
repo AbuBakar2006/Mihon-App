@@ -55,6 +55,7 @@ import eu.kanade.presentation.manga.components.MangaChapterListItem
 import eu.kanade.presentation.manga.components.MangaInfoBox
 import eu.kanade.presentation.manga.components.MangaToolbar
 import eu.kanade.presentation.manga.components.MissingChapterCountListItem
+import eu.kanade.presentation.manga.components.descriptionWithAltTitles
 import eu.kanade.presentation.util.formatChapterNumber
 import eu.kanade.tachiyomi.data.coil.ChapterThumbnailImage
 import eu.kanade.tachiyomi.data.download.model.Download
@@ -407,7 +408,11 @@ private fun MangaScreenSmallImpl(
                     ) {
                         ExpandableMangaDescription(
                             defaultExpandState = state.isFromSource,
-                            description = state.manga.description,
+                            description = state.manga.descriptionWithAltTitles(
+                                altTitlesLabel = stringResource(MR.strings.manga_alternative_names),
+                            ),
+                            rating = state.manga.rating,
+                            followers = state.manga.stats.followers,
                             tagsProvider = { state.manga.genre },
                             notes = state.manga.notes,
                             onTagSearch = onTagSearch,
@@ -621,7 +626,11 @@ fun MangaScreenLargeImpl(
                         )
                         ExpandableMangaDescription(
                             defaultExpandState = true,
-                            description = state.manga.description,
+                            description = state.manga.descriptionWithAltTitles(
+                                altTitlesLabel = stringResource(MR.strings.manga_alternative_names),
+                            ),
+                            rating = state.manga.rating,
+                            followers = state.manga.stats.followers,
                             tagsProvider = { state.manga.genre },
                             notes = state.manga.notes,
                             onTagSearch = onTagSearch,

@@ -60,6 +60,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -92,6 +93,7 @@ import mihon.icons.materialsymbols.rounded.HourglassEmpty
 import mihon.icons.materialsymbols.rounded.Person
 import mihon.icons.materialsymbols.rounded.Public
 import mihon.icons.materialsymbols.rounded.Sync
+import mihon.icons.materialsymbols.roundedfilled.Bookmark
 import mihon.icons.materialsymbols.roundedfilled.Brush
 import mihon.icons.materialsymbols.roundedfilled.Favorite
 import mihon.icons.materialsymbols.roundedfilled.Warning
@@ -99,6 +101,7 @@ import org.intellij.markdown.MarkdownElementTypes
 import org.intellij.markdown.MarkdownTokenTypes
 import org.intellij.markdown.ast.findChildOfType
 import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.manga.model.MangaRating
 import tachiyomi.domain.manga.model.MangaStatus
 import tachiyomi.domain.source.model.legacyLang
 import tachiyomi.i18n.MR
@@ -110,6 +113,7 @@ import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.clickableNoIndication
 import tachiyomi.presentation.core.util.secondaryItemAlpha
+import java.text.NumberFormat
 import kotlin.math.roundToInt
 import kotlin.time.Clock
 
@@ -289,6 +293,8 @@ fun MangaActionRow(
 fun ExpandableMangaDescription(
     defaultExpandState: Boolean,
     description: String?,
+    rating: MangaRating?,
+    followers: Long?,
     tagsProvider: () -> List<String>?,
     notes: String,
     onTagSearch: (String) -> Unit,
@@ -305,6 +311,8 @@ fun ExpandableMangaDescription(
 
         MangaSummary(
             description = desc,
+            rating = rating,
+            followers = followers,
             expanded = expanded,
             notes = notes,
             onEditNotesClicked = onEditNotes,
@@ -641,6 +649,8 @@ private fun descriptionAnnotator(loadImages: Boolean, linkStyle: SpanStyle) = re
 @Composable
 private fun MangaSummary(
     description: String,
+    rating: MangaRating?,
+    followers: Long?,
     notes: String,
     expanded: Boolean,
     onEditNotesClicked: () -> Unit,
@@ -676,6 +686,7 @@ private fun MangaSummary(
                         expanded = expanded,
                         onEditNotes = onEditNotesClicked,
                     )
+                    MangaRatingAndFollowers(rating = rating, followers = followers)
                     SelectionContainer {
                         MarkdownRender(
                             content = description,
@@ -725,6 +736,42 @@ private fun MangaSummary(
 
             val scrimY = currentHeight - scrimHeight
             scrimPlaceable.place(0, scrimY)
+        }
+    }
+}
+
+@Composable
+private fun MangaRatingAndFollowers(rating: MangaRating?, followers: Long?) {
+    if (rating == null && followers == null) return
+
+    val locale = LocalLocale.current.platformLocale
+    val numberFormat = remember(locale) { NumberFormat.getInstance(locale) }
+    Row(
+        modifier = Modifier
+            .padding(bottom = 4.dp)
+            .secondaryItemAlpha(),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (rating != null) {
+            val votes = rating.votes?.let { " (${numberFormat.format(it)})" }.orEmpty()
+            Text(
+                text = "★ %.1f%s".format(locale, rating.score / 10f, votes),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        if (followers != null) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = MaterialSymbols.RoundedFilled.Bookmark,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                )
+                Text(text = numberFormat.format(followers), style = MaterialTheme.typography.bodyMedium)
+            }
         }
     }
 }
