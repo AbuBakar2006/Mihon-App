@@ -22,6 +22,7 @@ import eu.kanade.domain.ui.model.AppDesign
 import eu.kanade.domain.ui.model.AppTheme
 import eu.kanade.presentation.theme.colorscheme.AmoledSurfaceContainer
 import eu.kanade.presentation.theme.colorscheme.BaseColorScheme
+import eu.kanade.presentation.theme.colorscheme.BentoColorScheme
 import eu.kanade.presentation.theme.colorscheme.CatppuccinColorScheme
 import eu.kanade.presentation.theme.colorscheme.GreenAppleColorScheme
 import eu.kanade.presentation.theme.colorscheme.InkColorScheme
@@ -216,4 +217,5 @@ private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.YUZU to YuzuColorScheme,
     AppTheme.MATCHA to MatchaColorScheme,
     AppTheme.PLUM to PlumColorScheme,
+    AppTheme.BENTO to BentoColorScheme,
 )

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bento_primary">#7895E3</color>
+    <color name="bento_onPrimary">#0C1424</color>
+    <color name="bento_primaryContainer">#FFC83D</color>
+    <color name="bento_onPrimaryContainer">#14213D</color>
+    <color name="bento_inversePrimary">#14213D</color>
+    <color name="bento_secondary">#7895E3</color>
+    <color name="bento_onSecondary">#0C1424</color>
+    <color name="bento_secondaryContainer">#FFC83D</color>
+    <color name="bento_onSecondaryContainer">#14213D</color>
+    <color name="bento_tertiary">#FF8A65</color>
+    <color name="bento_onTertiary">#14213D</color>
+    <color name="bento_tertiaryContainer">#26483A</color>
+    <color name="bento_onTertiaryContainer">#CDE7D8</color>
+    <color name="bento_background">#0C1424</color>
+    <color name="bento_onBackground">#E6E9EF</color>
+    <color name="bento_surface">#0C1424</color>
+    <color name="bento_onSurface">#E6E9EF</color>
+    <color name="bento_surfaceVariant">#16213A</color>
+    <color name="bento_onSurfaceVariant">#AEB6C8</color>
+    <color name="bento_surfaceTint">#7895E3</color>
+    <color name="bento_inverseSurface">#E6E9EF</color>
+    <color name="bento_inverseOnSurface">#0C1424</color>
+    <color name="bento_outline">#7D869B</color>
+    <color name="bento_surfaceContainerLowest">#080E19</color>
+    <color name="bento_surfaceContainerLow">#111B30</color>
+    <color name="bento_surfaceContainer">#16213A</color>
+    <color name="bento_surfaceContainerHigh">#202D4B</color>
+    <color name="bento_surfaceContainerHighest">#2A385A</color>
+</resources>

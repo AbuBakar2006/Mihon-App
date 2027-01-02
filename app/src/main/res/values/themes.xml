@@ -643,6 +643,38 @@
         <item name="colorSurfaceContainerLowest">@color/plum_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Bento">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/bento_primary</item>
+        <item name="colorOnPrimary">@color/bento_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/bento_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/bento_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/bento_inversePrimary</item>
+        <item name="colorSecondary">@color/bento_secondary</item>
+        <item name="colorOnSecondary">@color/bento_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/bento_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/bento_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/bento_tertiary</item>
+        <item name="colorOnTertiary">@color/bento_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/bento_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/bento_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/bento_background</item>
+        <item name="colorOnBackground">@color/bento_onBackground</item>
+        <item name="colorSurface">@color/bento_surface</item>
+        <item name="colorOnSurface">@color/bento_onSurface</item>
+        <item name="colorSurfaceVariant">@color/bento_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/bento_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/bento_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/bento_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/bento_inverseOnSurface</item>
+        <item name="colorOutline">@color/bento_outline</item>
+        <item name="colorSurfaceContainer">@color/bento_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/bento_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/bento_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/bento_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/bento_surfaceContainerLowest</item>
+    </style>
+
     <!--== Nord Theme ==-->
     <style name="Theme.Tachiyomi.Nord">
         <!-- Theme Colors -->
