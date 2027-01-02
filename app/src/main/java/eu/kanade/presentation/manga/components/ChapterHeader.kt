@@ -3,15 +3,20 @@ package eu.kanade.presentation.manga.components
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.material.SECONDARY_ALPHA
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.pluralStringResource
@@ -24,15 +29,43 @@ fun ChapterHeader(
     missingChapterCount: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    actions: (@Composable RowScope.() -> Unit)? = null,
+) {
+    val titles: @Composable (Modifier) -> Unit = { titlesModifier ->
+        ChapterHeaderTitles(
+            chapterCount = chapterCount,
+            missingChapterCount = missingChapterCount,
+            modifier = titlesModifier,
+        )
+    }
+    val headerModifier = modifier
+        .fillMaxWidth()
+        .clickable(
+            enabled = enabled,
+            onClick = onClick,
+        )
+        .padding(horizontal = 16.dp, vertical = 4.dp)
+    if (actions == null) {
+        titles(headerModifier)
+    } else {
+        Row(
+            modifier = headerModifier,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            titles(Modifier.weight(1f))
+            Row(content = actions)
+        }
+    }
+}
+
+@Composable
+private fun ChapterHeaderTitles(
+    chapterCount: Int?,
+    missingChapterCount: Int,
+    modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(
-                enabled = enabled,
-                onClick = onClick,
-            )
-            .padding(horizontal = 16.dp, vertical = 4.dp),
+        modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
     ) {
         Text(
@@ -41,7 +74,11 @@ fun ChapterHeader(
             } else {
                 pluralStringResource(MR.plurals.manga_num_chapters, count = chapterCount, chapterCount)
             },
-            style = MaterialTheme.typography.titleMedium,
+            style = if (LocalExpressiveUi.current) {
+                MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold)
+            } else {
+                MaterialTheme.typography.titleMedium
+            },
             color = MaterialTheme.colorScheme.onBackground,
         )
 

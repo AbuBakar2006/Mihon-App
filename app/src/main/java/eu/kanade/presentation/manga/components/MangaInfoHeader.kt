@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,8 +24,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -33,6 +37,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -97,6 +102,7 @@ import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.model.MangaStatus
 import tachiyomi.domain.source.model.legacyLang
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
 import tachiyomi.presentation.core.components.material.TextButton
 import tachiyomi.presentation.core.components.material.padding
@@ -184,8 +190,14 @@ fun MangaActionRow(
     onEditIntervalClicked: (() -> Unit)?,
     onEditCategory: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    expressiveHeight: Dp = 64.dp,
 ) {
-    val defaultActionButtonColor = MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA)
+    val expressive = LocalExpressiveUi.current
+    val defaultActionButtonColor = if (expressive) {
+        MaterialTheme.colorScheme.onSurface
+    } else {
+        MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA)
+    }
 
     // TODO: show something better when using custom interval
     val nextUpdateDays = remember(nextUpdate) {
@@ -197,7 +209,35 @@ fun MangaActionRow(
         }
     }
 
-    Row(modifier = modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
+    val trackingButton: @Composable RowScope.() -> Unit = {
+        MangaActionButton(
+            title = if (trackingCount == 0) {
+                stringResource(MR.strings.manga_tracking_tab)
+            } else {
+                pluralStringResource(MR.plurals.num_trackers, count = trackingCount, trackingCount)
+            },
+            icon = if (trackingCount == 0 ||
+                expressive
+            ) {
+                MaterialSymbols.Rounded.Sync
+            } else {
+                MaterialSymbols.Rounded.Check
+            },
+            color = if (trackingCount == 0 || expressive) {
+                defaultActionButtonColor
+            } else {
+                MaterialTheme.colorScheme.primary
+            },
+            onClick = onTrackingClicked,
+        )
+    }
+
+    Row(
+        modifier = modifier
+            .padding(start = 16.dp, top = 8.dp, end = 16.dp)
+            .then(if (expressive) Modifier.height(expressiveHeight) else Modifier),
+        horizontalArrangement = Arrangement.spacedBy(if (expressive) 3.dp else 0.dp),
+    ) {
         MangaActionButton(
             title = if (favorite) {
                 stringResource(MR.strings.in_library)
@@ -205,10 +245,17 @@ fun MangaActionRow(
                 stringResource(MR.strings.add_to_library)
             },
             icon = if (favorite) MaterialSymbols.RoundedFilled.Favorite else MaterialSymbols.Rounded.Favorite,
-            color = if (favorite) MaterialTheme.colorScheme.primary else defaultActionButtonColor,
+            color = when {
+                !favorite -> defaultActionButtonColor
+                expressive -> MaterialTheme.colorScheme.onPrimaryContainer
+                else -> MaterialTheme.colorScheme.primary
+            },
             onClick = onAddToLibraryClicked,
             onLongClick = onEditCategory,
+            isFirst = true,
+            isHighlighted = favorite,
         )
+        if (expressive) trackingButton()
         MangaActionButton(
             title = when (nextUpdateDays) {
                 null -> stringResource(MR.strings.not_applicable)
@@ -222,17 +269,9 @@ fun MangaActionRow(
             icon = MaterialSymbols.Rounded.HourglassEmpty,
             color = if (isUserIntervalMode) MaterialTheme.colorScheme.primary else defaultActionButtonColor,
             onClick = { onEditIntervalClicked?.invoke() },
+            isLast = onWebViewClicked == null,
         )
-        MangaActionButton(
-            title = if (trackingCount == 0) {
-                stringResource(MR.strings.manga_tracking_tab)
-            } else {
-                pluralStringResource(MR.plurals.num_trackers, count = trackingCount, trackingCount)
-            },
-            icon = if (trackingCount == 0) MaterialSymbols.Rounded.Sync else MaterialSymbols.Rounded.Check,
-            color = if (trackingCount == 0) defaultActionButtonColor else MaterialTheme.colorScheme.primary,
-            onClick = onTrackingClicked,
-        )
+        if (!expressive) trackingButton()
         if (onWebViewClicked != null) {
             MangaActionButton(
                 title = stringResource(MR.strings.action_web_view),
@@ -240,6 +279,7 @@ fun MangaActionRow(
                 color = defaultActionButtonColor,
                 onClick = onWebViewClicked,
                 onLongClick = onWebViewLongClicked,
+                isLast = true,
             )
         }
     }
@@ -697,11 +737,31 @@ private fun TagsChip(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
+    val expressive = LocalExpressiveUi.current
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
         SuggestionChip(
             modifier = modifier,
             onClick = onClick,
-            label = { Text(text = text, style = MaterialTheme.typography.bodySmall) },
+            label = {
+                Text(
+                    text = text,
+                    style = if (expressive) {
+                        MaterialTheme.typography.labelLarge
+                    } else {
+                        MaterialTheme.typography.bodySmall
+                    },
+                )
+            },
+            shape = if (expressive) RoundedCornerShape(10.dp) else SuggestionChipDefaults.shape,
+            colors = if (expressive) {
+                SuggestionChipDefaults.suggestionChipColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+            } else {
+                SuggestionChipDefaults.suggestionChipColors()
+            },
+            border = if (expressive) null else SuggestionChipDefaults.suggestionChipBorder(enabled = true),
         )
     }
 }
@@ -713,11 +773,37 @@ private fun RowScope.MangaActionButton(
     color: Color,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
+    isFirst: Boolean = false,
+    isLast: Boolean = false,
+    isHighlighted: Boolean = false,
 ) {
+    val expressive = LocalExpressiveUi.current
+    val startCorner = if (isFirst) 28.dp else 10.dp
+    val endCorner = if (isLast || isHighlighted) 28.dp else 10.dp
+    val expressiveShape = RoundedCornerShape(startCorner, endCorner, endCorner, startCorner)
     TextButton(
         onClick = onClick,
-        modifier = Modifier.weight(1f),
+        modifier = Modifier
+            .weight(1f)
+            .then(
+                if (expressive) {
+                    Modifier
+                        .fillMaxHeight()
+                        .background(
+                            color = if (isHighlighted) {
+                                MaterialTheme.colorScheme.primaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surfaceContainerHigh
+                            },
+                            shape = expressiveShape,
+                        )
+                } else {
+                    Modifier
+                },
+            ),
         onLongClick = onLongClick,
+        shape = if (expressive) expressiveShape else ButtonDefaults.textShape,
+        contentPadding = if (expressive) PaddingValues(4.dp) else ButtonDefaults.TextButtonContentPadding,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
@@ -732,6 +818,10 @@ private fun RowScope.MangaActionButton(
                 color = color,
                 fontSize = 12.sp,
                 textAlign = TextAlign.Center,
+                // A second line would make the row taller than its fixed height
+                maxLines = if (expressive) 1 else Int.MAX_VALUE,
+                overflow = TextOverflow.Ellipsis,
+                autoSize = if (expressive) TextAutoSize.StepBased(8.sp, 12.sp, 0.5.sp) else null,
             )
         }
     }
