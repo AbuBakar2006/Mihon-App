@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -21,6 +22,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import mihon.domain.extension.model.ExtensionStore
@@ -32,6 +35,8 @@ import mihon.icons.materialsymbols.rounded.Public
 import mihon.icons.simpleicons.Discord
 import mihon.icons.simpleicons.SimpleIcons
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -49,13 +54,17 @@ fun ExtensionStoresContent(
     LazyColumn(
         state = lazyListState,
         contentPadding = paddingValues,
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+        verticalArrangement = Arrangement.spacedBy(
+            if (LocalExpressiveUi.current) 0.dp else MaterialTheme.padding.small,
+        ),
         modifier = modifier,
     ) {
-        repos.forEach {
+        repos.forEachIndexed { index, it ->
             item {
                 ExtensionStoresListItem(
-                    modifier = Modifier.animateItem(),
+                    modifier = Modifier
+                        .animateItem()
+                        .groupedItem(isFirst = index == 0, isLast = index == repos.lastIndex, horizontalPadding = 0.dp),
                     store = it,
                     onOpenWebsite = { onOpenWebsite(it) },
                     onOpenDiscord = { onOpenDiscord(it) },
@@ -76,8 +85,17 @@ private fun ExtensionStoresListItem(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // The card of the group shows through
+    val expressive = LocalExpressiveUi.current
     ElevatedCard(
         modifier = modifier,
+        shape = if (expressive) RectangleShape else CardDefaults.elevatedShape,
+        colors = if (expressive) {
+            CardDefaults.cardColors(containerColor = Color.Transparent)
+        } else {
+            CardDefaults.elevatedCardColors()
+        },
+        elevation = if (expressive) CardDefaults.cardElevation() else CardDefaults.elevatedCardElevation(),
     ) {
         Row(
             modifier = Modifier

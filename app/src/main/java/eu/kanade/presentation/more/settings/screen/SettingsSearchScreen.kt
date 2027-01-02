@@ -19,7 +19,6 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -43,6 +42,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
+import eu.kanade.presentation.components.AppBarIconButton
 import eu.kanade.presentation.components.UpIcon
 import eu.kanade.presentation.more.settings.Preference
 import kotlinx.coroutines.flow.collectLatest
@@ -90,7 +90,7 @@ fun SettingsSearchScreen() {
                 TopAppBar(
                     navigationIcon = {
                         if (LocalBackButtonVisibility.current) {
-                            IconButton(onClick = navigator::pop) {
+                            AppBarIconButton(onClick = navigator::pop) {
                                 UpIcon()
                             }
                         }
@@ -122,7 +122,7 @@ fun SettingsSearchScreen() {
                     },
                     actions = {
                         if (textFieldState.text.isNotEmpty()) {
-                            IconButton(onClick = { textFieldState.clearText() }) {
+                            AppBarIconButton(onClick = { textFieldState.clearText() }) {
                                 Icon(
                                     imageVector = MaterialSymbols.Rounded.Close,
                                     contentDescription = null,

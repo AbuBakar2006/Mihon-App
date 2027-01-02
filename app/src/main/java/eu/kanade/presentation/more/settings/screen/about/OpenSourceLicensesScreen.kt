@@ -8,9 +8,12 @@ import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import com.mikepenz.aboutlibraries.ui.compose.variant.LibraryDetailMode
 import eu.kanade.presentation.components.AppBar
+import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
 import eu.kanade.tachiyomi.R
 import mihon.core.navigation.LocalNavigator
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -33,6 +36,21 @@ fun OpenSourceLicensesScreen() {
                 .fillMaxSize(),
             contentPadding = contentPadding,
             detailMode = LibraryDetailMode.Sheet,
+            libraryRow = if (LocalExpressiveUi.current) {
+                { index, library, _, toggle, _ ->
+                    TextPreferenceWidget(
+                        modifier = Modifier.groupedItem(
+                            isFirst = index == 0,
+                            isLast = index == libraries?.libraries?.lastIndex,
+                        ),
+                        title = library.name,
+                        subtitle = library.licenses.joinToString { it.name },
+                        onPreferenceClick = toggle,
+                    )
+                }
+            } else {
+                null
+            },
         )
     }
 }

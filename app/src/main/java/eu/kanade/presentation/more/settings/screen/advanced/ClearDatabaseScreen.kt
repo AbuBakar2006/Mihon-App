@@ -7,13 +7,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.collectAsState
@@ -58,6 +57,9 @@ import tachiyomi.domain.source.model.Source
 import tachiyomi.domain.source.model.SourceWithCount
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.LazyColumnWithAction
+import tachiyomi.presentation.core.components.groupedItem
+import tachiyomi.presentation.core.components.material.DialogConfirmButton
+import tachiyomi.presentation.core.components.material.DialogDismissButton
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.pluralStringResource
@@ -113,7 +115,7 @@ fun ClearDatabaseScreen() {
                     },
                     onDismissRequest = viewModel::hideConfirmation,
                     confirmButton = {
-                        TextButton(
+                        DialogConfirmButton(
                             onClick = {
                                 scope.launch(Dispatchers.Main) {
                                     viewModel.removeMangaBySourceId(keepReadManga)
@@ -127,7 +129,7 @@ fun ClearDatabaseScreen() {
                         }
                     },
                     dismissButton = {
-                        TextButton(onClick = viewModel::hideConfirmation) {
+                        DialogDismissButton(onClick = viewModel::hideConfirmation) {
                             Text(text = stringResource(MR.strings.action_cancel))
                         }
                     },
@@ -173,8 +175,12 @@ fun ClearDatabaseScreen() {
                         actionEnabled = s.selection.isNotEmpty(),
                         onClickAction = viewModel::showConfirmation,
                     ) {
-                        items(s.items) { sourceWithCount ->
+                        itemsIndexed(s.items) { index, sourceWithCount ->
                             ClearDatabaseItem(
+                                modifier = Modifier.groupedItem(
+                                    isFirst = index == 0,
+                                    isLast = index == s.items.lastIndex,
+                                ),
                                 source = sourceWithCount.source,
                                 count = sourceWithCount.count,
                                 isSelected = s.selection.contains(sourceWithCount.id),
@@ -194,9 +200,10 @@ private fun ClearDatabaseItem(
     count: Long,
     isSelected: Boolean,
     onClickSelect: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .selectedBackground(isSelected)
             .clickable(onClick = onClickSelect)
             .padding(horizontal = 8.dp)

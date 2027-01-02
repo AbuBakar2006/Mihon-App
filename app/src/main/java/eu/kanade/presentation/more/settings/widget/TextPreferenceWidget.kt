@@ -1,7 +1,9 @@
 package eu.kanade.presentation.more.settings.widget
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -11,9 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Preview
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 
 @Composable
@@ -22,7 +26,11 @@ fun TextPreferenceWidget(
     title: String? = null,
     subtitle: String? = null,
     icon: ImageVector? = null,
-    iconTint: Color = MaterialTheme.colorScheme.primary,
+    iconTint: Color = if (LocalExpressiveUi.current) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.primary
+    },
     widget: @Composable (() -> Unit)? = null,
     enabled: Boolean = true,
     onPreferenceClick: (() -> Unit)? = null,
@@ -50,6 +58,13 @@ fun TextPreferenceWidget(
                     imageVector = icon,
                     tint = iconTint,
                     contentDescription = null,
+                    modifier = if (LocalExpressiveUi.current) {
+                        Modifier
+                            .background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(13.dp))
+                            .padding(7.dp)
+                    } else {
+                        Modifier
+                    },
                 )
             }
         } else {

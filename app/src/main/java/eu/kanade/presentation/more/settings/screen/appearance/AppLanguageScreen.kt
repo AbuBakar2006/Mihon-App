@@ -5,9 +5,10 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.os.LocaleListCompat
 import eu.kanade.presentation.components.AppBar
@@ -28,6 +30,8 @@ import org.xmlpull.v1.XmlPullParser
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
 import tachiyomi.i18n.R
+import tachiyomi.presentation.core.components.LocalExpressiveUi
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -62,10 +66,15 @@ fun AppLanguageScreen() {
         LazyColumn(
             modifier = Modifier.padding(contentPadding),
         ) {
-            items(langs) {
+            itemsIndexed(langs) { index, it ->
                 ListItem(
-                    modifier = Modifier.clickable {
-                        currentLanguage = it.langTag
+                    modifier = Modifier
+                        .groupedItem(isFirst = index == 0, isLast = index == langs.lastIndex)
+                        .clickable { currentLanguage = it.langTag },
+                    colors = if (LocalExpressiveUi.current) {
+                        ListItemDefaults.colors(containerColor = Color.Transparent)
+                    } else {
+                        ListItemDefaults.colors()
                     },
                     trailingContent = {
                         if (currentLanguage == it.langTag) {

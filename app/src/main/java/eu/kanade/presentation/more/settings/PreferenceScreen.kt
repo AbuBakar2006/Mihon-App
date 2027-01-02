@@ -15,6 +15,7 @@ import eu.kanade.presentation.more.settings.screen.SearchableSettings
 import eu.kanade.presentation.more.settings.widget.PreferenceGroupHeader
 import kotlinx.coroutines.delay
 import tachiyomi.presentation.core.components.ScrollbarLazyColumn
+import tachiyomi.presentation.core.components.groupedItem
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -60,10 +61,15 @@ fun PreferenceScreen(
                             )
                         }
                     }
+                    val visibleItems = preference.preferenceItems.filter { it.visible }
                     items(preference.preferenceItems) { item ->
                         PreferenceItem(
                             item = item,
                             highlightKey = highlightKey,
+                            modifier = Modifier.groupedItem(
+                                isFirst = item === visibleItems.firstOrNull(),
+                                isLast = item === visibleItems.lastOrNull(),
+                            ),
                         )
                     }
                     item {
@@ -78,6 +84,10 @@ fun PreferenceScreen(
                     PreferenceItem(
                         item = preference,
                         highlightKey = highlightKey,
+                        modifier = Modifier.groupedItem(
+                            isFirst = items.take(i).lastOrNull { it.visible } !is Preference.PreferenceItem<*, *>,
+                            isLast = items.drop(i + 1).firstOrNull { it.visible } !is Preference.PreferenceItem<*, *>,
+                        ),
                     )
                 }
             }

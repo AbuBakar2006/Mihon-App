@@ -4,6 +4,7 @@ import android.content.Context
 import android.text.format.DateFormat
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
@@ -46,8 +47,11 @@ import mihon.core.navigation.WorkerInfoRoute
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.ContentCopy
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
+import tachiyomi.presentation.core.theme.header
 import tachiyomi.presentation.core.util.plus
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -93,7 +97,11 @@ fun WorkerInfoScreen() {
     ) { contentPadding ->
         LazyColumn(
             contentPadding = contentPadding + PaddingValues(horizontal = 16.dp),
-            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            modifier = if (LocalExpressiveUi.current) {
+                Modifier
+            } else {
+                Modifier.horizontalScroll(rememberScrollState())
+            },
         ) {
             item { SectionTitle(title = "Enqueued") }
             item { SectionText(text = enqueued) }
@@ -111,7 +119,11 @@ fun WorkerInfoScreen() {
 private fun SectionTitle(title: String) {
     Text(
         text = title,
-        style = MaterialTheme.typography.titleMedium,
+        style = if (LocalExpressiveUi.current) {
+            MaterialTheme.typography.header
+        } else {
+            MaterialTheme.typography.titleMedium
+        },
         modifier = Modifier.padding(vertical = 8.dp),
     )
 }
@@ -120,6 +132,15 @@ private fun SectionTitle(title: String) {
 private fun SectionText(text: String) {
     Text(
         text = text,
+        modifier = if (LocalExpressiveUi.current) {
+            Modifier
+                .fillMaxWidth()
+                .groupedItem(isFirst = true, isLast = true, horizontalPadding = 0.dp)
+                .horizontalScroll(rememberScrollState())
+                .padding(16.dp)
+        } else {
+            Modifier
+        },
         softWrap = false,
         fontFamily = FontFamily.Monospace,
     )

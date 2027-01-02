@@ -20,6 +20,7 @@ import mihon.core.navigation.LocalNavigator
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.ContentCopy
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -57,6 +58,7 @@ fun BackupSchemaScreen() {
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
                 .padding(contentPadding)
+                .groupedItem(isFirst = true, isLast = true)
                 .padding(16.dp),
             fontFamily = FontFamily.Monospace,
         )
