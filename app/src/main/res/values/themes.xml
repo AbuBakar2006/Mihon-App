@@ -579,6 +579,38 @@
         <item name="colorSurfaceContainerLowest">@color/yuzu_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Matcha">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/matcha_primary</item>
+        <item name="colorOnPrimary">@color/matcha_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/matcha_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/matcha_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/matcha_inversePrimary</item>
+        <item name="colorSecondary">@color/matcha_secondary</item>
+        <item name="colorOnSecondary">@color/matcha_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/matcha_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/matcha_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/matcha_tertiary</item>
+        <item name="colorOnTertiary">@color/matcha_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/matcha_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/matcha_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/matcha_background</item>
+        <item name="colorOnBackground">@color/matcha_onBackground</item>
+        <item name="colorSurface">@color/matcha_surface</item>
+        <item name="colorOnSurface">@color/matcha_onSurface</item>
+        <item name="colorSurfaceVariant">@color/matcha_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/matcha_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/matcha_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/matcha_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/matcha_inverseOnSurface</item>
+        <item name="colorOutline">@color/matcha_outline</item>
+        <item name="colorSurfaceContainer">@color/matcha_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/matcha_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/matcha_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/matcha_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/matcha_surfaceContainerLowest</item>
+    </style>
+
     <!--== Nord Theme ==-->
     <style name="Theme.Tachiyomi.Nord">
         <!-- Theme Colors -->

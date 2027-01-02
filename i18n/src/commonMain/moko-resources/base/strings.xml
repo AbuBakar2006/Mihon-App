@@ -244,6 +244,7 @@
     <string name="theme_ink">Ink</string>
     <string name="theme_persimmon">Persimmon</string>
     <string name="theme_yuzu">Yuzu</string>
+    <string name="theme_matcha">Matcha</string>
     <string name="pref_dark_theme_pure_black">Pure black dark mode</string>
     <string name="pref_relative_format">Relative timestamps</string>
     <!-- "Today" instead of "2023-12-31" -->

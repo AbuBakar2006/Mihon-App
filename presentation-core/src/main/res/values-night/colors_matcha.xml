@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="matcha_primary">#A8D383</color>
+    <color name="matcha_onPrimary">#193800</color>
+    <color name="matcha_primaryContainer">#2C4F0E</color>
+    <color name="matcha_onPrimaryContainer">#D3EABC</color>
+    <color name="matcha_inversePrimary">#436825</color>
+    <color name="matcha_secondary">#A8D383</color>
+    <color name="matcha_onSecondary">#193800</color>
+    <color name="matcha_secondaryContainer">#2C4F0E</color>
+    <color name="matcha_onSecondaryContainer">#D3EABC</color>
+    <color name="matcha_tertiary">#FFBA3E</color>
+    <color name="matcha_onTertiary">#12140D</color>
+    <color name="matcha_tertiaryContainer">#604100</color>
+    <color name="matcha_onTertiaryContainer">#FFDEAE</color>
+    <color name="matcha_background">#12140D</color>
+    <color name="matcha_onBackground">#E3E3D7</color>
+    <color name="matcha_surface">#12140D</color>
+    <color name="matcha_onSurface">#E3E3D7</color>
+    <color name="matcha_surfaceVariant">#1E2118</color>
+    <color name="matcha_onSurfaceVariant">#C6C8B9</color>
+    <color name="matcha_surfaceTint">#A8D383</color>
+    <color name="matcha_inverseSurface">#E3E3D7</color>
+    <color name="matcha_inverseOnSurface">#12140D</color>
+    <color name="matcha_outline">#939587</color>
+    <color name="matcha_surfaceContainerLowest">#0D0E09</color>
+    <color name="matcha_surfaceContainerLow">#181A12</color>
+    <color name="matcha_surfaceContainer">#1E2118</color>
+    <color name="matcha_surfaceContainerHigh">#2A2D21</color>
+    <color name="matcha_surfaceContainerHighest">#323527</color>
+</resources>
