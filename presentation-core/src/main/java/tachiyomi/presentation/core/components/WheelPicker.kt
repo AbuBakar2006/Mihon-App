@@ -38,6 +38,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -72,8 +73,8 @@ fun WheelNumberPicker(
         onSelectionChanged = onSelectionChanged,
         manualInputType = KeyboardType.Number,
         backgroundContent = backgroundContent,
-    ) {
-        WheelPickerDefaults.Item(text = "$it")
+    ) { item, isSelected ->
+        WheelPickerDefaults.Item(text = "$item", isSelected = isSelected)
     }
 }
 
@@ -95,8 +96,8 @@ fun WheelTextPicker(
         size = size,
         onSelectionChanged = onSelectionChanged,
         backgroundContent = backgroundContent,
-    ) {
-        WheelPickerDefaults.Item(text = it)
+    ) { item, isSelected ->
+        WheelPickerDefaults.Item(text = item, isSelected = isSelected)
     }
 }
 
@@ -111,7 +112,7 @@ private fun <T> WheelPicker(
     backgroundContent: (@Composable (size: DpSize) -> Unit)? = {
         WheelPickerDefaults.Background(size = it)
     },
-    itemContent: @Composable LazyItemScope.(item: T) -> Unit,
+    itemContent: @Composable LazyItemScope.(item: T, isSelected: Boolean) -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
     val lazyListState = rememberLazyListState(startIndex)
@@ -173,11 +174,10 @@ private fun <T> WheelPicker(
                     keyboardType = manualInputType!!,
                     imeAction = ImeAction.Done,
                 ),
-                textStyle = MaterialTheme.typography.titleMedium +
-                    TextStyle(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center,
-                    ),
+                textStyle = TextStyle(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center,
+                ) + WheelPickerDefaults.itemStyle(isSelected = true),
                 cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             )
         } else {
@@ -207,7 +207,7 @@ private fun <T> WheelPicker(
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
-                        itemContent(item)
+                        itemContent(item, index == internalIndex)
                     }
                 }
             }
@@ -252,23 +252,38 @@ private fun calculateSnappedItemIndex(lazyListState: LazyListState): Int? {
 object WheelPickerDefaults {
     @Composable
     fun Background(size: DpSize) {
+        val isExpressive = LocalExpressiveUi.current
         androidx.compose.material3.Surface(
             modifier = Modifier
                 .size(size.width, size.height / ROW_COUNT),
             shape = RoundedCornerShape(MaterialTheme.padding.medium),
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+            color = if (isExpressive) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
+            },
+            border = if (isExpressive) null else BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
             content = {},
         )
     }
 
     @Composable
-    fun Item(text: String) {
+    fun Item(text: String, isSelected: Boolean) {
         Text(
             text = text,
-            style = MaterialTheme.typography.titleMedium,
+            style = itemStyle(isSelected),
             maxLines = 1,
         )
+    }
+
+    @Composable
+    internal fun itemStyle(isSelected: Boolean): TextStyle = when {
+        !LocalExpressiveUi.current -> MaterialTheme.typography.titleMedium
+        isSelected -> MaterialTheme.typography.titleLarge.copy(
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            fontWeight = FontWeight.Bold,
+        )
+        else -> MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
