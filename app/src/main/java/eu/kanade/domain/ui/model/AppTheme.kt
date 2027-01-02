@@ -10,6 +10,7 @@ enum class AppTheme(val titleRes: StringResource?, val base: AppTheme? = null) {
     DEFAULT(MR.strings.label_default),
     MONET(MR.strings.theme_monet),
     INK(MR.strings.theme_ink),
+    CINEMA(MR.strings.theme_cinema, INK),
     PERSIMMON(MR.strings.theme_persimmon),
     EMBER(MR.strings.theme_ember, PERSIMMON),
     YUZU(MR.strings.theme_yuzu),

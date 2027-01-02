@@ -547,6 +547,38 @@
         <item name="colorSurfaceContainerLowest">@color/ink_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Cinema">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/cinema_primary</item>
+        <item name="colorOnPrimary">@color/cinema_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/cinema_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/cinema_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/cinema_inversePrimary</item>
+        <item name="colorSecondary">@color/cinema_secondary</item>
+        <item name="colorOnSecondary">@color/cinema_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/cinema_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/cinema_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/cinema_tertiary</item>
+        <item name="colorOnTertiary">@color/cinema_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/cinema_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/cinema_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/cinema_background</item>
+        <item name="colorOnBackground">@color/cinema_onBackground</item>
+        <item name="colorSurface">@color/cinema_surface</item>
+        <item name="colorOnSurface">@color/cinema_onSurface</item>
+        <item name="colorSurfaceVariant">@color/cinema_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/cinema_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/cinema_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/cinema_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/cinema_inverseOnSurface</item>
+        <item name="colorOutline">@color/cinema_outline</item>
+        <item name="colorSurfaceContainer">@color/cinema_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/cinema_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/cinema_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/cinema_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/cinema_surfaceContainerLowest</item>
+    </style>
+
     <style name="Theme.Tachiyomi.Persimmon">
         <!-- Theme Colors -->
         <item name="colorPrimary">@color/persimmon_primary</item>

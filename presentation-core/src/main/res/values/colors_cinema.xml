@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cinema_primary">#1A1A21</color>
+    <color name="cinema_onPrimary">#FFFFFF</color>
+    <color name="cinema_primaryContainer">#DCDBE7</color>
+    <color name="cinema_onPrimaryContainer">#0B0B0F</color>
+    <color name="cinema_inversePrimary">#FFFFFF</color>
+    <color name="cinema_secondary">#1A1A21</color>
+    <color name="cinema_onSecondary">#FFFFFF</color>
+    <color name="cinema_secondaryContainer">#DCDBE7</color>
+    <color name="cinema_onSecondaryContainer">#0B0B0F</color>
+    <color name="cinema_tertiary">#5B56A8</color>
+    <color name="cinema_onTertiary">#FFFFFF</color>
+    <color name="cinema_tertiaryContainer">#E3E1FF</color>
+    <color name="cinema_onTertiaryContainer">#1B1A4A</color>
+    <color name="cinema_background">#F8F7FC</color>
+    <color name="cinema_onBackground">#0B0B0F</color>
+    <color name="cinema_surface">#F8F7FC</color>
+    <color name="cinema_onSurface">#0B0B0F</color>
+    <color name="cinema_surfaceVariant">#ECEBF5</color>
+    <color name="cinema_onSurfaceVariant">#595866</color>
+    <color name="cinema_surfaceTint">#1A1A21</color>
+    <color name="cinema_inverseSurface">#0B0B0F</color>
+    <color name="cinema_inverseOnSurface">#F8F7FC</color>
+    <color name="cinema_outline">#7B7A8A</color>
+    <color name="cinema_surfaceContainerLowest">#FFFFFF</color>
+    <color name="cinema_surfaceContainerLow">#F2F1F8</color>
+    <color name="cinema_surfaceContainer">#ECEBF5</color>
+    <color name="cinema_surfaceContainerHigh">#E2E0EF</color>
+    <color name="cinema_surfaceContainerHighest">#D9D7E9</color>
+</resources>
