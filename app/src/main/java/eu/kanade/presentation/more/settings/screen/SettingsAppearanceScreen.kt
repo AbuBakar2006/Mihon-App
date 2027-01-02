@@ -4,14 +4,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import eu.kanade.domain.ui.UiPreferences
+import eu.kanade.domain.ui.model.AppIcon
 import eu.kanade.domain.ui.model.TabletUiMode
 import eu.kanade.domain.ui.model.ThemeMode
 import eu.kanade.domain.ui.model.TimeFormat
 import eu.kanade.presentation.more.settings.Preference
+import eu.kanade.presentation.more.settings.widget.AppIconPreferenceWidget
 import eu.kanade.presentation.more.settings.widget.AppThemeModePreferenceWidget
 import eu.kanade.presentation.more.settings.widget.AppThemePreferenceWidget
 import eu.kanade.presentation.util.rememberIs24HourSystem
@@ -83,6 +87,20 @@ data object SettingsAppearanceScreen : SearchableSettings {
                     title = stringResource(MR.strings.pref_dark_theme_pure_black),
                     visible = themeMode != ThemeMode.LIGHT,
                 ),
+                Preference.PreferenceItem.CustomPreference(
+                    title = stringResource(MR.strings.pref_app_icon),
+                ) {
+                    val context = LocalContext.current
+                    var appIcon by remember { mutableStateOf(AppIcon.getCurrent(context)) }
+                    AppIconPreferenceWidget(
+                        title = stringResource(MR.strings.pref_app_icon),
+                        value = appIcon,
+                        onItemClick = {
+                            AppIcon.setCurrent(context, it)
+                            appIcon = it
+                        },
+                    )
+                },
             ),
         )
     }

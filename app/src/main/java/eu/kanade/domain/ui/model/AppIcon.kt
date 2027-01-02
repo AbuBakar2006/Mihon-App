@@ -1,0 +1,48 @@
+package eu.kanade.domain.ui.model
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.PackageManager
+import androidx.annotation.DrawableRes
+import dev.icerock.moko.resources.StringResource
+import eu.kanade.tachiyomi.R
+import tachiyomi.i18n.MR
+
+/**
+ * @property aliasName Name of the activity alias in the manifest that puts the app in the launcher with this icon.
+ */
+enum class AppIcon(
+    val titleRes: StringResource,
+    @DrawableRes val iconRes: Int,
+    private val aliasName: String,
+) {
+    DEFAULT(MR.strings.label_default, R.mipmap.ic_launcher_default, "Default"),
+    ;
+
+    private fun getComponent(context: Context) =
+        ComponentName(context.packageName, "eu.kanade.tachiyomi.ui.main.launcher.$aliasName")
+
+    companion object {
+        fun getCurrent(context: Context): AppIcon {
+            return entries.find {
+                context.packageManager.getComponentEnabledSetting(it.getComponent(context)) ==
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+            } ?: DEFAULT
+        }
+
+        fun setCurrent(context: Context, appIcon: AppIcon) {
+            // The new icon goes first, so that the launcher never sees the app without one
+            entries.sortedByDescending { it == appIcon }.forEach {
+                context.packageManager.setComponentEnabledSetting(
+                    it.getComponent(context),
+                    if (it == appIcon) {
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                    } else {
+                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    },
+                    PackageManager.DONT_KILL_APP,
+                )
+            }
+        }
+    }
+}
