@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.material3.MaterialTheme
@@ -12,8 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.more.stats.components.StatsItem
 import eu.kanade.presentation.more.stats.components.StatsOverviewItem
+import eu.kanade.presentation.more.stats.components.StatsTiles
 import eu.kanade.presentation.more.stats.data.StatsData
 import eu.kanade.presentation.util.toDurationString
 import mihon.icons.materialsymbols.MaterialSymbols
@@ -21,6 +24,7 @@ import mihon.icons.materialsymbols.rounded.CollectionsBookmark
 import mihon.icons.materialsymbols.rounded.LocalLibrary
 import mihon.icons.materialsymbols.rounded.Schedule
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.SectionCard
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
@@ -33,10 +37,17 @@ fun StatsScreenContent(
     state: StatsScreenState.Success,
     paddingValues: PaddingValues,
 ) {
+    val expressive = LocalExpressiveUi.current
     LazyColumn(
         contentPadding = paddingValues,
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
     ) {
+        if (expressive) {
+            item {
+                StatsTiles(state = state, modifier = Modifier.padding(horizontal = 16.dp))
+            }
+            return@LazyColumn
+        }
         item {
             OverviewSection(state.overview)
         }
@@ -53,16 +64,33 @@ fun StatsScreenContent(
 }
 
 @Composable
-private fun LazyItemScope.OverviewSection(
-    data: StatsData.Overview,
-) {
+internal fun readDurationString(data: StatsData.Overview): String {
     val none = stringResource(MR.strings.none)
     val context = LocalContext.current
-    val readDurationString = remember(data.totalReadDuration) {
+    return remember(data.totalReadDuration) {
         data.totalReadDuration
             .toDuration(DurationUnit.MILLISECONDS)
             .toDurationString(context, fallback = none)
     }
+}
+
+@Composable
+internal fun meanScoreString(data: StatsData.Trackers): String {
+    val notApplicable = stringResource(MR.strings.not_applicable)
+    return remember(data.trackedTitleCount, data.meanScore) {
+        if (data.trackedTitleCount > 0 && !data.meanScore.isNaN()) {
+            // All other numbers are localized in English
+            "%.2f ★".format(Locale.ENGLISH, data.meanScore)
+        } else {
+            notApplicable
+        }
+    }
+}
+
+@Composable
+private fun LazyItemScope.OverviewSection(
+    data: StatsData.Overview,
+) {
     SectionCard(MR.strings.label_overview_section) {
         Row(
             modifier = Modifier.height(IntrinsicSize.Min),
@@ -73,7 +101,7 @@ private fun LazyItemScope.OverviewSection(
                 icon = MaterialSymbols.Rounded.CollectionsBookmark,
             )
             StatsOverviewItem(
-                title = readDurationString,
+                title = readDurationString(data),
                 subtitle = stringResource(MR.strings.label_read_duration),
                 icon = MaterialSymbols.Rounded.Schedule,
             )
@@ -134,15 +162,6 @@ private fun LazyItemScope.ChapterStats(
 private fun LazyItemScope.TrackerStats(
     data: StatsData.Trackers,
 ) {
-    val notApplicable = stringResource(MR.strings.not_applicable)
-    val meanScoreStr = remember(data.trackedTitleCount, data.meanScore) {
-        if (data.trackedTitleCount > 0 && !data.meanScore.isNaN()) {
-            // All other numbers are localized in English
-            "%.2f ★".format(Locale.ENGLISH, data.meanScore)
-        } else {
-            notApplicable
-        }
-    }
     SectionCard(MR.strings.label_tracker_section) {
         Row {
             StatsItem(
@@ -150,7 +169,7 @@ private fun LazyItemScope.TrackerStats(
                 stringResource(MR.strings.label_tracked_titles),
             )
             StatsItem(
-                meanScoreStr,
+                meanScoreString(data),
                 stringResource(MR.strings.label_mean_score),
             )
             StatsItem(
