@@ -675,6 +675,38 @@
         <item name="colorSurfaceContainerLowest">@color/bento_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Sunset">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/sunset_primary</item>
+        <item name="colorOnPrimary">@color/sunset_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/sunset_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/sunset_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/sunset_inversePrimary</item>
+        <item name="colorSecondary">@color/sunset_secondary</item>
+        <item name="colorOnSecondary">@color/sunset_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/sunset_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/sunset_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/sunset_tertiary</item>
+        <item name="colorOnTertiary">@color/sunset_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/sunset_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/sunset_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/sunset_background</item>
+        <item name="colorOnBackground">@color/sunset_onBackground</item>
+        <item name="colorSurface">@color/sunset_surface</item>
+        <item name="colorOnSurface">@color/sunset_onSurface</item>
+        <item name="colorSurfaceVariant">@color/sunset_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/sunset_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/sunset_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/sunset_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/sunset_inverseOnSurface</item>
+        <item name="colorOutline">@color/sunset_outline</item>
+        <item name="colorSurfaceContainer">@color/sunset_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/sunset_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/sunset_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/sunset_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/sunset_surfaceContainerLowest</item>
+    </style>
+
     <!--== Nord Theme ==-->
     <style name="Theme.Tachiyomi.Nord">
         <!-- Theme Colors -->

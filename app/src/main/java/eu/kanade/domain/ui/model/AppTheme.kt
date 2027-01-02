@@ -12,6 +12,7 @@ enum class AppTheme(val titleRes: StringResource?) {
     MATCHA(MR.strings.theme_matcha),
     PLUM(MR.strings.theme_plum),
     BENTO(MR.strings.theme_bento),
+    SUNSET(MR.strings.theme_sunset),
     CATPPUCCIN(MR.strings.theme_catppuccin),
     GREEN_APPLE(MR.strings.theme_greenapple),
     LAVENDER(MR.strings.theme_lavender),

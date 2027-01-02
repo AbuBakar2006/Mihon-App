@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sunset_primary">#EB596F</color>
+    <color name="sunset_onPrimary">#1D0A12</color>
+    <color name="sunset_primaryContainer">#F7B267</color>
+    <color name="sunset_onPrimaryContainer">#2B0F1A</color>
+    <color name="sunset_inversePrimary">#B0344A</color>
+    <color name="sunset_secondary">#EB596F</color>
+    <color name="sunset_onSecondary">#1D0A12</color>
+    <color name="sunset_secondaryContainer">#F7B267</color>
+    <color name="sunset_onSecondaryContainer">#2B0F1A</color>
+    <color name="sunset_tertiary">#F4845F</color>
+    <color name="sunset_onTertiary">#2B0F1A</color>
+    <color name="sunset_tertiaryContainer">#8A3A2A</color>
+    <color name="sunset_onTertiaryContainer">#FFE3CC</color>
+    <color name="sunset_background">#1D0A12</color>
+    <color name="sunset_onBackground">#FFE3CC</color>
+    <color name="sunset_surface">#1D0A12</color>
+    <color name="sunset_onSurface">#FFE3CC</color>
+    <color name="sunset_surfaceVariant">#2B0F1A</color>
+    <color name="sunset_onSurfaceVariant">#DDB3A6</color>
+    <color name="sunset_surfaceTint">#EB596F</color>
+    <color name="sunset_inverseSurface">#FFE3CC</color>
+    <color name="sunset_inverseOnSurface">#1D0A12</color>
+    <color name="sunset_outline">#A67C76</color>
+    <color name="sunset_surfaceContainerLowest">#14070D</color>
+    <color name="sunset_surfaceContainerLow">#240D17</color>
+    <color name="sunset_surfaceContainer">#2B0F1A</color>
+    <color name="sunset_surfaceContainerHigh">#3B1826</color>
+    <color name="sunset_surfaceContainerHighest">#4A2131</color>
+</resources>
