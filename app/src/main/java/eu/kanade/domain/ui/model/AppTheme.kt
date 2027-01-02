@@ -11,6 +11,7 @@ enum class AppTheme(val titleRes: StringResource?, val base: AppTheme? = null) {
     MONET(MR.strings.theme_monet),
     INK(MR.strings.theme_ink),
     PERSIMMON(MR.strings.theme_persimmon),
+    EMBER(MR.strings.theme_ember, PERSIMMON),
     YUZU(MR.strings.theme_yuzu),
     MATCHA(MR.strings.theme_matcha),
     PLUM(MR.strings.theme_plum),

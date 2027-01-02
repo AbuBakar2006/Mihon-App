@@ -547,6 +547,38 @@
         <item name="colorSurfaceContainerLowest">@color/persimmon_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Ember">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/ember_primary</item>
+        <item name="colorOnPrimary">@color/ember_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/ember_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/ember_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/ember_inversePrimary</item>
+        <item name="colorSecondary">@color/ember_secondary</item>
+        <item name="colorOnSecondary">@color/ember_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/ember_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/ember_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/ember_tertiary</item>
+        <item name="colorOnTertiary">@color/ember_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/ember_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/ember_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/ember_background</item>
+        <item name="colorOnBackground">@color/ember_onBackground</item>
+        <item name="colorSurface">@color/ember_surface</item>
+        <item name="colorOnSurface">@color/ember_onSurface</item>
+        <item name="colorSurfaceVariant">@color/ember_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/ember_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/ember_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/ember_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/ember_inverseOnSurface</item>
+        <item name="colorOutline">@color/ember_outline</item>
+        <item name="colorSurfaceContainer">@color/ember_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/ember_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/ember_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/ember_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/ember_surfaceContainerLowest</item>
+    </style>
+
     <style name="Theme.Tachiyomi.Yuzu">
         <!-- Theme Colors -->
         <item name="colorPrimary">@color/yuzu_primary</item>

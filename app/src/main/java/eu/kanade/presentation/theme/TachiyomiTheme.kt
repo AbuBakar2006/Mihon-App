@@ -24,6 +24,7 @@ import eu.kanade.presentation.theme.colorscheme.AmoledSurfaceContainer
 import eu.kanade.presentation.theme.colorscheme.BaseColorScheme
 import eu.kanade.presentation.theme.colorscheme.BentoColorScheme
 import eu.kanade.presentation.theme.colorscheme.CatppuccinColorScheme
+import eu.kanade.presentation.theme.colorscheme.EmberColorScheme
 import eu.kanade.presentation.theme.colorscheme.GreenAppleColorScheme
 import eu.kanade.presentation.theme.colorscheme.InkColorScheme
 import eu.kanade.presentation.theme.colorscheme.LavenderColorScheme
@@ -216,6 +217,7 @@ private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.YOTSUBA to YotsubaColorScheme,
     AppTheme.INK to InkColorScheme,
     AppTheme.PERSIMMON to PersimmonColorScheme,
+    AppTheme.EMBER to EmberColorScheme,
     AppTheme.YUZU to YuzuColorScheme,
     AppTheme.MATCHA to MatchaColorScheme,
     AppTheme.PLUM to PlumColorScheme,

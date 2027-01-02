@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ember_primary">#C0320A</color>
+    <color name="ember_onPrimary">#FFFFFF</color>
+    <color name="ember_primaryContainer">#FD6940</color>
+    <color name="ember_onPrimaryContainer">#2E0A00</color>
+    <color name="ember_inversePrimary">#FD6940</color>
+    <color name="ember_secondary">#C0320A</color>
+    <color name="ember_onSecondary">#FFFFFF</color>
+    <color name="ember_secondaryContainer">#FD6940</color>
+    <color name="ember_onSecondaryContainer">#2E0A00</color>
+    <color name="ember_tertiary">#0A0A0C</color>
+    <color name="ember_onTertiary">#FFFFFF</color>
+    <color name="ember_tertiaryContainer">#DEDEE4</color>
+    <color name="ember_onTertiaryContainer">#0A0A0C</color>
+    <color name="ember_background">#F2F2F5</color>
+    <color name="ember_onBackground">#0A0A0C</color>
+    <color name="ember_surface">#F2F2F5</color>
+    <color name="ember_onSurface">#0A0A0C</color>
+    <color name="ember_surfaceVariant">#FFFFFF</color>
+    <color name="ember_onSurfaceVariant">#5C5C64</color>
+    <color name="ember_surfaceTint">#C0320A</color>
+    <color name="ember_inverseSurface">#0A0A0C</color>
+    <color name="ember_inverseOnSurface">#F2F2F5</color>
+    <color name="ember_outline">#7A7A84</color>
+    <color name="ember_surfaceContainerLowest">#FFFFFF</color>
+    <color name="ember_surfaceContainerLow">#FAFAFB</color>
+    <color name="ember_surfaceContainer">#FFFFFF</color>
+    <color name="ember_surfaceContainerHigh">#E6E6EB</color>
+    <color name="ember_surfaceContainerHighest">#DEDEE4</color>
+</resources>
