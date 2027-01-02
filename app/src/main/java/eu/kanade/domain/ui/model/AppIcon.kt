@@ -18,6 +18,7 @@ enum class AppIcon(
 ) {
     DEFAULT(MR.strings.label_default, R.mipmap.ic_launcher_default, "Default"),
     EXPRESSIVE(MR.strings.app_icon_expressive, R.mipmap.ic_launcher_expressive, "Expressive"),
+    SPEECH_BUBBLE(MR.strings.app_icon_speech_bubble, R.mipmap.ic_launcher_speech_bubble, "SpeechBubble"),
     ;
 
     private fun getComponent(context: Context) =
