@@ -53,6 +53,8 @@ class UiPreferences(
 
     val appDesign: Preference<AppDesign> = preferenceStore.getEnum("pref_app_design", AppDesign.CLASSIC)
 
+    val fullCoverEntryPage: Preference<Boolean> = preferenceStore.getBoolean("pref_full_cover_entry_page", false)
+
     val mangaCoverColors: Preference<Boolean> = preferenceStore.getBoolean("pref_manga_cover_colors", false)
 
     val imagesInDescription: Preference<Boolean> = preferenceStore.getBoolean("pref_render_images_description", true)

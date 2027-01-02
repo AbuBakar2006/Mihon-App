@@ -1,6 +1,7 @@
 package eu.kanade.presentation.manga
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,25 +15,35 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SmallExtendedFloatingActionButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,19 +53,30 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastMap
+import androidx.core.view.WindowCompat
+import eu.kanade.presentation.components.AppBarIconButton
+import eu.kanade.presentation.components.UpIcon
 import eu.kanade.presentation.components.relativeDateText
 import eu.kanade.presentation.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.manga.components.ChapterHeader
+import eu.kanade.presentation.manga.components.DEFAULT_COVER_RATIO
 import eu.kanade.presentation.manga.components.ExpandableMangaDescription
 import eu.kanade.presentation.manga.components.MangaActionRow
+import eu.kanade.presentation.manga.components.MangaActions
 import eu.kanade.presentation.manga.components.MangaBottomActionMenu
 import eu.kanade.presentation.manga.components.MangaChapterListItem
+import eu.kanade.presentation.manga.components.MangaCoverHeader
+import eu.kanade.presentation.manga.components.MangaFilterAction
 import eu.kanade.presentation.manga.components.MangaInfoBox
 import eu.kanade.presentation.manga.components.MangaToolbar
 import eu.kanade.presentation.manga.components.MissingChapterCountListItem
+import eu.kanade.presentation.manga.components.OverCoverButtonTheme
+import eu.kanade.presentation.manga.components.coverLayout
 import eu.kanade.presentation.manga.components.descriptionWithAltTitles
 import eu.kanade.presentation.util.formatChapterNumber
 import eu.kanade.tachiyomi.data.coil.ChapterThumbnailImage
@@ -72,8 +94,10 @@ import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.model.asMangaCover
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.TwoPanelBox
 import tachiyomi.presentation.core.components.VerticalFastScroller
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.PullRefresh
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
@@ -86,6 +110,7 @@ fun MangaScreen(
     snackbarHostState: SnackbarHostState,
     nextUpdate: LocalDate?,
     isTabletUi: Boolean,
+    isFullCover: Boolean,
     chapterSwipeStartAction: LibraryPreferences.ChapterSwipeAction,
     chapterSwipeEndAction: LibraryPreferences.ChapterSwipeAction,
     navigateUp: () -> Unit,
@@ -137,8 +162,11 @@ fun MangaScreen(
         }
     }
 
-    if (!isTabletUi) {
+    val isUpright = LocalWindowInfo.current.containerDpSize.run { height > width }
+    if (!isTabletUi || (isFullCover && isUpright)) {
         MangaScreenSmallImpl(
+            isTabletUi = isTabletUi,
+            isFullCover = isFullCover,
             state = state,
             snackbarHostState = snackbarHostState,
             nextUpdate = nextUpdate,
@@ -176,6 +204,7 @@ fun MangaScreen(
         )
     } else {
         MangaScreenLargeImpl(
+            isFullCover = isFullCover,
             state = state,
             snackbarHostState = snackbarHostState,
             chapterSwipeStartAction = chapterSwipeStartAction,
@@ -216,6 +245,8 @@ fun MangaScreen(
 
 @Composable
 private fun MangaScreenSmallImpl(
+    isTabletUi: Boolean,
+    isFullCover: Boolean,
     state: MangaViewModel.State.Success,
     snackbarHostState: SnackbarHostState,
     nextUpdate: LocalDate?,
@@ -278,6 +309,46 @@ private fun MangaScreenSmallImpl(
         onAllChapterSelected(false)
     }
 
+    val actionsInChapterHeader = isFullCover && isTabletUi
+    val actions: @Composable () -> Unit = {
+        MangaActions(
+            hasFilters = state.filterActive,
+            onClickFilter = onFilterClicked.takeIf { !isFullCover || actionsInChapterHeader },
+            onClickShare = onShareClicked,
+            onClickDownload = onDownloadActionClicked,
+            onClickEditCategory = onEditCategoryClicked,
+            onClickRefresh = onRefresh,
+            onClickMigrate = onMigrateClicked,
+            onClickEditNotes = onEditNotesClicked,
+            isInChapterHeader = actionsInChapterHeader,
+        )
+    }
+
+    val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val systemBarsPadding = WindowInsets.systemBars.asPaddingValues()
+    val windowSize = LocalWindowInfo.current.containerDpSize
+    var coverRatio by rememberSaveable { mutableFloatStateOf(DEFAULT_COVER_RATIO) }
+    var titleHeight by remember { mutableIntStateOf(0) }
+    val coverScrollDistance = with(LocalDensity.current) {
+        val titleTop = coverLayout(
+            isTabletUi = isTabletUi,
+            isTwoPane = false,
+            width = windowSize.width -
+                systemBarsPadding.calculateStartPadding(LocalLayoutDirection.current) -
+                systemBarsPadding.calculateEndPadding(LocalLayoutDirection.current),
+            windowSize = windowSize,
+            coverRatio = coverRatio,
+        ).contentTop
+        (titleTop - statusBarHeight - TopAppBarDefaults.TopAppBarExpandedHeight).roundToPx()
+    }
+    val isOverCover by remember(isFullCover, coverScrollDistance) {
+        derivedStateOf {
+            isFullCover &&
+                chapterListState.firstVisibleItemIndex == 0 &&
+                chapterListState.firstVisibleItemScrollOffset < coverScrollDistance
+        }
+    }
+
     Scaffold(
         topBar = {
             val isFirstItemVisible by remember {
@@ -286,31 +357,32 @@ private fun MangaScreenSmallImpl(
             val isFirstItemScrolled by remember {
                 derivedStateOf { chapterListState.firstVisibleItemScrollOffset > 0 }
             }
+            val isTitleScrolledAway by remember(coverScrollDistance) {
+                derivedStateOf {
+                    chapterListState.firstVisibleItemScrollOffset > coverScrollDistance + titleHeight
+                }
+            }
+            val isTitleInTopBar = !isFirstItemVisible || (isFullCover && isTitleScrolledAway)
             val titleAlpha by animateFloatAsState(
-                if (!isFirstItemVisible) 1f else 0f,
+                if (isTitleInTopBar) 1f else 0f,
                 label = "Top Bar Title",
             )
             val backgroundAlpha by animateFloatAsState(
-                if (!isFirstItemVisible || isFirstItemScrolled) 1f else 0f,
+                if (if (isFullCover) !isOverCover else !isFirstItemVisible || isFirstItemScrolled) 1f else 0f,
                 label = "Top Bar Background",
             )
             MangaToolbar(
-                title = state.manga.title,
-                hasFilters = state.filterActive,
+                manga = state.manga,
+                isFullCover = isFullCover,
                 navigateUp = navigateUp,
-                onClickFilter = onFilterClicked,
-                onClickShare = onShareClicked,
-                onClickDownload = onDownloadActionClicked,
-                onClickEditCategory = onEditCategoryClicked,
-                onClickRefresh = onRefresh,
-                onClickMigrate = onMigrateClicked,
-                onClickEditNotes = onEditNotesClicked,
+                actions = { if (!actionsInChapterHeader) actions() },
                 actionModeCounter = state.selectedChapters.size,
                 onCancelActionMode = { onAllChapterSelected(false) },
                 onSelectAll = { onAllChapterSelected(true) },
                 onInvertSelection = { onInvertSelection() },
                 titleAlphaProvider = { titleAlpha },
                 backgroundAlphaProvider = { backgroundAlpha },
+                isOverCover = isOverCover,
             )
         },
         bottomBar = {
@@ -326,32 +398,27 @@ private fun MangaScreenSmallImpl(
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         floatingActionButton = {
-            val isFABVisible = state.hasUnreadChapters && !isAnySelected
-            SmallExtendedFloatingActionButton(
-                text = {
-                    Text(
-                        text = stringResource(
-                            if (state.hasReadChapters) MR.strings.action_resume else MR.strings.action_start,
-                        ),
-                    )
-                },
-                icon = { Icon(imageVector = MaterialSymbols.RoundedFilled.PlayArrow, contentDescription = null) },
-                onClick = onContinueReading,
+            ContinueReadingButton(
+                visible = state.hasUnreadChapters && !isAnySelected,
+                hasReadChapters = state.hasReadChapters,
                 expanded = chapterListState.shouldExpandFAB(),
-                modifier = Modifier.animateFloatingActionButton(
-                    visible = isFABVisible,
-                    alignment = Alignment.BottomEnd,
-                ),
+                onClick = onContinueReading,
             )
         },
     ) { contentPadding ->
         val topPadding = contentPadding.calculateTopPadding()
+        // The app state banners are behind the status bar instead of the cover when they are shown
+        val isBehindStatusBar = topPadding > TopAppBarDefaults.TopAppBarExpandedHeight
+        if (isOverCover && isBehindStatusBar && !isAnySelected) WhiteStatusBarIcons()
 
         PullRefresh(
             refreshing = state.isRefreshingData,
             onRefresh = onRefresh,
             enabled = !isAnySelected,
-            indicatorPadding = PaddingValues(top = topPadding),
+            indicatorPadding = PaddingValues(
+                // Beside the buttons, as below them it would be in the middle of the cover
+                top = if (isOverCover) topPadding - TopAppBarDefaults.TopAppBarExpandedHeight else topPadding,
+            ),
         ) {
             val layoutDirection = LocalLayoutDirection.current
             VerticalFastScroller(
@@ -372,42 +439,63 @@ private fun MangaScreenSmallImpl(
                         key = MangaScreenItem.INFO_BOX,
                         contentType = MangaScreenItem.INFO_BOX,
                     ) {
-                        MangaInfoBox(
-                            isTabletUi = false,
-                            appBarPadding = topPadding,
-                            manga = state.manga,
-                            source = remember { state.source },
-                            sourceName = state.sourceName,
-                            isStubSource = remember { state.source is StubSource },
-                            onCoverClick = onCoverClicked,
-                            doSearch = onSearch,
-                        )
+                        if (isFullCover) {
+                            MangaCoverHeader(
+                                isTabletUi = isTabletUi,
+                                isTwoPane = false,
+                                manga = state.manga,
+                                source = remember { state.source },
+                                sourceName = state.sourceName,
+                                isStubSource = remember { state.source is StubSource },
+                                coverRatio = coverRatio,
+                                onCoverRatioChange = { coverRatio = it },
+                                onCoverClick = onCoverClicked,
+                                doSearch = onSearch,
+                                onTitleHeightChange = { titleHeight = it },
+                            )
+                        } else {
+                            MangaInfoBox(
+                                isTabletUi = false,
+                                appBarPadding = topPadding,
+                                manga = state.manga,
+                                source = remember { state.source },
+                                sourceName = state.sourceName,
+                                isStubSource = remember { state.source is StubSource },
+                                onCoverClick = onCoverClicked,
+                                doSearch = onSearch,
+                            )
+                        }
                     }
 
-                    item(
-                        key = MangaScreenItem.ACTION_ROW,
-                        contentType = MangaScreenItem.ACTION_ROW,
-                    ) {
-                        MangaActionRow(
-                            favorite = state.manga.favorite,
-                            trackingCount = state.trackingCount,
-                            nextUpdate = nextUpdate,
-                            isUserIntervalMode = state.manga.fetchInterval < 0,
-                            onAddToLibraryClicked = onAddToLibraryClicked,
-                            onWebViewClicked = onWebViewClicked,
-                            onWebViewLongClicked = onWebViewLongClicked,
-                            onTrackingClicked = onTrackingClicked,
-                            onEditIntervalClicked = onEditIntervalClicked,
-                            onEditCategory = onEditCategoryClicked,
-                        )
+                    val actionRow = {
+                        item(
+                            key = MangaScreenItem.ACTION_ROW,
+                            contentType = MangaScreenItem.ACTION_ROW,
+                        ) {
+                            MangaActionRow(
+                                favorite = state.manga.favorite,
+                                trackingCount = state.trackingCount,
+                                nextUpdate = nextUpdate,
+                                isUserIntervalMode = state.manga.fetchInterval < 0,
+                                onAddToLibraryClicked = onAddToLibraryClicked,
+                                onWebViewClicked = onWebViewClicked,
+                                onWebViewLongClicked = onWebViewLongClicked,
+                                onTrackingClicked = onTrackingClicked,
+                                onEditIntervalClicked = onEditIntervalClicked,
+                                onEditCategory = onEditCategoryClicked,
+                                expressiveHeight = if (isTabletUi) 76.dp else 64.dp,
+                            )
+                        }
                     }
+                    if (!actionsInChapterHeader) actionRow()
 
                     item(
                         key = MangaScreenItem.DESCRIPTION_WITH_TAG,
                         contentType = MangaScreenItem.DESCRIPTION_WITH_TAG,
                     ) {
                         ExpandableMangaDescription(
-                            defaultExpandState = state.isFromSource,
+                            // Keeps the buttons below it in view
+                            defaultExpandState = state.isFromSource && !actionsInChapterHeader,
                             description = state.manga.descriptionWithAltTitles(
                                 altTitlesLabel = stringResource(MR.strings.manga_alternative_names),
                             ),
@@ -421,6 +509,8 @@ private fun MangaScreenSmallImpl(
                         )
                     }
 
+                    if (actionsInChapterHeader) actionRow()
+
                     item(
                         key = MangaScreenItem.CHAPTER_HEADER,
                         contentType = MangaScreenItem.CHAPTER_HEADER,
@@ -430,6 +520,15 @@ private fun MangaScreenSmallImpl(
                             chapterCount = chapters.size,
                             missingChapterCount = state.missingChapterCount,
                             onClick = onFilterClicked,
+                            actions = when {
+                                !isFullCover -> null
+                                actionsInChapterHeader -> {
+                                    { actions() }
+                                }
+                                else -> {
+                                    { MangaFilterAction(state.filterActive, onFilterClicked) }
+                                }
+                            },
                         )
                     }
 
@@ -454,6 +553,7 @@ private fun MangaScreenSmallImpl(
 
 @Composable
 fun MangaScreenLargeImpl(
+    isFullCover: Boolean,
     state: MangaViewModel.State.Success,
     snackbarHostState: SnackbarHostState,
     nextUpdate: LocalDate?,
@@ -515,6 +615,7 @@ fun MangaScreenLargeImpl(
 
     val insetPadding = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal).asPaddingValues()
     var topBarHeight by remember { mutableIntStateOf(0) }
+    var coverRatio by rememberSaveable { mutableFloatStateOf(DEFAULT_COVER_RATIO) }
 
     val chapterListState = rememberLazyListState()
 
@@ -522,27 +623,61 @@ fun MangaScreenLargeImpl(
         onAllChapterSelected(false)
     }
 
+    val actions: @Composable () -> Unit = {
+        MangaActions(
+            hasFilters = state.filterActive,
+            onClickFilter = onFilterButtonClicked,
+            onClickShare = onShareClicked,
+            onClickDownload = onDownloadActionClicked,
+            onClickEditCategory = onEditCategoryClicked,
+            onClickRefresh = onRefresh,
+            onClickMigrate = onMigrateClicked,
+            onClickEditNotes = onEditNotesClicked,
+            isInChapterHeader = isFullCover,
+        )
+    }
+    val chapterHeader: @Composable (Modifier) -> Unit = { headerModifier ->
+        ChapterHeader(
+            enabled = !isAnySelected,
+            chapterCount = chapters.size,
+            missingChapterCount = state.missingChapterCount,
+            onClick = onFilterButtonClicked,
+            modifier = headerModifier,
+            actions = if (isFullCover) {
+                { actions() }
+            } else {
+                null
+            },
+        )
+    }
+
     Scaffold(
         topBar = {
-            MangaToolbar(
-                modifier = Modifier.onSizeChanged { topBarHeight = it.height },
-                title = state.manga.title,
-                hasFilters = state.filterActive,
-                navigateUp = navigateUp,
-                onClickFilter = onFilterButtonClicked,
-                onClickShare = onShareClicked,
-                onClickDownload = onDownloadActionClicked,
-                onClickEditCategory = onEditCategoryClicked,
-                onClickRefresh = onRefresh,
-                onClickMigrate = onMigrateClicked,
-                onClickEditNotes = onEditNotesClicked,
-                onCancelActionMode = { onAllChapterSelected(false) },
-                actionModeCounter = state.selectedChapters.size,
-                onSelectAll = { onAllChapterSelected(true) },
-                onInvertSelection = { onInvertSelection() },
-                titleAlphaProvider = { 1f },
-                backgroundAlphaProvider = { 1f },
-            )
+            if (isFullCover && !isAnySelected) {
+                Box(
+                    modifier = Modifier
+                        .windowInsetsPadding(TopAppBarDefaults.windowInsets)
+                        .padding(start = 12.dp, top = 8.dp),
+                ) {
+                    OverCoverButtonTheme(isOverCover = true) {
+                        AppBarIconButton(onClick = navigateUp) { UpIcon() }
+                    }
+                }
+            } else {
+                MangaToolbar(
+                    modifier = Modifier.onSizeChanged { topBarHeight = it.height },
+                    manga = state.manga,
+                    isFullCover = isFullCover,
+                    navigateUp = navigateUp,
+                    actions = actions,
+                    actionModeCounter = state.selectedChapters.size,
+                    onCancelActionMode = { onAllChapterSelected(false) },
+                    onSelectAll = { onAllChapterSelected(true) },
+                    onInvertSelection = { onInvertSelection() },
+                    titleAlphaProvider = { 1f },
+                    backgroundAlphaProvider = { 1f },
+                )
+            }
         },
         bottomBar = {
             // Aligned by its own modifier: a wrapper would always be laid out, and the scaffold then drops the
@@ -562,22 +697,11 @@ fun MangaScreenLargeImpl(
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         floatingActionButton = {
-            val isFABVisible = state.hasUnreadChapters && !isAnySelected
-            SmallExtendedFloatingActionButton(
-                text = {
-                    Text(
-                        text = stringResource(
-                            if (state.hasReadChapters) MR.strings.action_resume else MR.strings.action_start,
-                        ),
-                    )
-                },
-                icon = { Icon(imageVector = MaterialSymbols.RoundedFilled.PlayArrow, contentDescription = null) },
-                onClick = onContinueReading,
+            ContinueReadingButton(
+                visible = state.hasUnreadChapters && !isAnySelected,
+                hasReadChapters = state.hasReadChapters,
                 expanded = chapterListState.shouldExpandFAB(),
-                modifier = Modifier.animateFloatingActionButton(
-                    visible = isFABVisible,
-                    alignment = Alignment.BottomEnd,
-                ),
+                onClick = onContinueReading,
             )
         },
     ) { contentPadding ->
@@ -596,36 +720,57 @@ fun MangaScreenLargeImpl(
                     start = contentPadding.calculateStartPadding(layoutDirection),
                     end = contentPadding.calculateEndPadding(layoutDirection),
                 ),
+                maxStartWidth = if (isFullCover) 540.dp else 450.dp,
                 startContent = {
                     Column(
                         modifier = Modifier
                             .verticalScroll(rememberScrollState())
                             .padding(bottom = contentPadding.calculateBottomPadding()),
                     ) {
-                        MangaInfoBox(
-                            isTabletUi = true,
-                            appBarPadding = contentPadding.calculateTopPadding(),
-                            manga = state.manga,
-                            source = remember { state.source },
-                            sourceName = state.sourceName,
-                            isStubSource = remember { state.source is StubSource },
-                            onCoverClick = onCoverClicked,
-                            doSearch = onSearch,
-                        )
-                        MangaActionRow(
-                            favorite = state.manga.favorite,
-                            trackingCount = state.trackingCount,
-                            nextUpdate = nextUpdate,
-                            isUserIntervalMode = state.manga.fetchInterval < 0,
-                            onAddToLibraryClicked = onAddToLibraryClicked,
-                            onWebViewClicked = onWebViewClicked,
-                            onWebViewLongClicked = onWebViewLongClicked,
-                            onTrackingClicked = onTrackingClicked,
-                            onEditIntervalClicked = onEditIntervalClicked,
-                            onEditCategory = onEditCategoryClicked,
-                        )
+                        val actionRow: @Composable () -> Unit = {
+                            MangaActionRow(
+                                favorite = state.manga.favorite,
+                                trackingCount = state.trackingCount,
+                                nextUpdate = nextUpdate,
+                                isUserIntervalMode = state.manga.fetchInterval < 0,
+                                onAddToLibraryClicked = onAddToLibraryClicked,
+                                onWebViewClicked = onWebViewClicked,
+                                onWebViewLongClicked = onWebViewLongClicked,
+                                onTrackingClicked = onTrackingClicked,
+                                onEditIntervalClicked = onEditIntervalClicked,
+                                onEditCategory = onEditCategoryClicked,
+                                expressiveHeight = 76.dp,
+                            )
+                        }
+                        if (isFullCover) {
+                            MangaCoverHeader(
+                                isTabletUi = true,
+                                isTwoPane = true,
+                                manga = state.manga,
+                                source = remember { state.source },
+                                sourceName = state.sourceName,
+                                isStubSource = remember { state.source is StubSource },
+                                coverRatio = coverRatio,
+                                onCoverRatioChange = { coverRatio = it },
+                                onCoverClick = onCoverClicked,
+                                doSearch = onSearch,
+                            )
+                        } else {
+                            MangaInfoBox(
+                                isTabletUi = true,
+                                appBarPadding = contentPadding.calculateTopPadding(),
+                                manga = state.manga,
+                                source = remember { state.source },
+                                sourceName = state.sourceName,
+                                isStubSource = remember { state.source is StubSource },
+                                onCoverClick = onCoverClicked,
+                                doSearch = onSearch,
+                            )
+                            actionRow()
+                        }
                         ExpandableMangaDescription(
-                            defaultExpandState = true,
+                            // Keeps the buttons below it in view
+                            defaultExpandState = !isFullCover,
                             description = state.manga.descriptionWithAltTitles(
                                 altTitlesLabel = stringResource(MR.strings.manga_alternative_names),
                             ),
@@ -637,51 +782,98 @@ fun MangaScreenLargeImpl(
                             onCopyTagToClipboard = onCopyTagToClipboard,
                             onEditNotes = onEditNotesClicked,
                         )
+                        if (isFullCover) actionRow()
                     }
                 },
                 endContent = {
-                    VerticalFastScroller(
-                        listState = chapterListState,
-                        topContentPadding = contentPadding.calculateTopPadding(),
-                    ) {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxHeight(),
-                            state = chapterListState,
-                            contentPadding = PaddingValues(
-                                top = contentPadding.calculateTopPadding(),
-                                bottom = contentPadding.calculateBottomPadding(),
-                            ),
+                    val listTopPadding = if (isFullCover) 8.dp else contentPadding.calculateTopPadding()
+                    Column {
+                        if (isFullCover) {
+                            chapterHeader(Modifier.statusBarsPadding().padding(top = 8.dp))
+                        }
+                        VerticalFastScroller(
+                            listState = chapterListState,
+                            topContentPadding = listTopPadding,
                         ) {
-                            item(
-                                key = MangaScreenItem.CHAPTER_HEADER,
-                                contentType = MangaScreenItem.CHAPTER_HEADER,
+                            LazyColumn(
+                                modifier = Modifier.fillMaxHeight(),
+                                state = chapterListState,
+                                contentPadding = PaddingValues(
+                                    top = listTopPadding,
+                                    bottom = contentPadding.calculateBottomPadding(),
+                                ),
                             ) {
-                                ChapterHeader(
-                                    enabled = !isAnySelected,
-                                    chapterCount = chapters.size,
-                                    missingChapterCount = state.missingChapterCount,
-                                    onClick = onFilterButtonClicked,
+                                if (!isFullCover) {
+                                    item(
+                                        key = MangaScreenItem.CHAPTER_HEADER,
+                                        contentType = MangaScreenItem.CHAPTER_HEADER,
+                                    ) {
+                                        chapterHeader(Modifier)
+                                    }
+                                }
+
+                                sharedChapterItems(
+                                    manga = state.manga,
+                                    chapters = listItem,
+                                    isAnyChapterSelected = state.selectedChapters.isNotEmpty(),
+                                    chapterSwipeStartAction = chapterSwipeStartAction,
+                                    chapterSwipeEndAction = chapterSwipeEndAction,
+                                    onChapterClicked = onChapterClicked,
+                                    onDownloadChapter = onDownloadChapter,
+                                    downloadProgressProvider = downloadProgressProvider,
+                                    onChapterSelected = onChapterSelected,
+                                    onChapterSwipe = onChapterSwipe,
+                                    thumbnailRatio = state.chapterThumbnailRatio,
                                 )
                             }
-
-                            sharedChapterItems(
-                                manga = state.manga,
-                                chapters = listItem,
-                                isAnyChapterSelected = state.selectedChapters.isNotEmpty(),
-                                chapterSwipeStartAction = chapterSwipeStartAction,
-                                chapterSwipeEndAction = chapterSwipeEndAction,
-                                onChapterClicked = onChapterClicked,
-                                onDownloadChapter = onDownloadChapter,
-                                downloadProgressProvider = downloadProgressProvider,
-                                onChapterSelected = onChapterSelected,
-                                onChapterSwipe = onChapterSwipe,
-                                thumbnailRatio = state.chapterThumbnailRatio,
-                            )
                         }
                     }
                 },
             )
         }
+    }
+}
+
+@Composable
+private fun ContinueReadingButton(
+    visible: Boolean,
+    hasReadChapters: Boolean,
+    expanded: Boolean,
+    onClick: () -> Unit,
+) {
+    val expressive = LocalExpressiveUi.current
+    SmallExtendedFloatingActionButton(
+        text = {
+            Text(text = stringResource(if (hasReadChapters) MR.strings.action_resume else MR.strings.action_start))
+        },
+        icon = { Icon(imageVector = MaterialSymbols.RoundedFilled.PlayArrow, contentDescription = null) },
+        onClick = onClick,
+        expanded = expanded,
+        shape = if (expressive) {
+            RoundedCornerShape(20.dp)
+        } else {
+            FloatingActionButtonDefaults.smallExtendedFabShape
+        },
+        containerColor = if (expressive) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            FloatingActionButtonDefaults.containerColor
+        },
+        modifier = Modifier.animateFloatingActionButton(
+            visible = visible,
+            alignment = Alignment.BottomEnd,
+        ),
+    )
+}
+
+@Composable
+private fun WhiteStatusBarIcons() {
+    val window = LocalActivity.current?.window ?: return
+    DisposableEffect(window) {
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        val hadDarkIcons = controller.isAppearanceLightStatusBars
+        controller.isAppearanceLightStatusBars = false
+        onDispose { controller.isAppearanceLightStatusBars = hadDarkIcons }
     }
 }
 
@@ -740,16 +932,16 @@ private fun LazyListScope.sharedChapterItems(
     onChapterSwipe: (ChapterList.Item, LibraryPreferences.ChapterSwipeAction) -> Unit,
     thumbnailRatio: Float,
 ) {
-    items(
+    itemsIndexed(
         items = chapters,
-        key = { item ->
+        key = { _, item ->
             when (item) {
                 is ChapterList.MissingCount -> "missing-count-${item.id}"
                 is ChapterList.Item -> "chapter-${item.id}"
             }
         },
-        contentType = { MangaScreenItem.CHAPTER },
-    ) { item ->
+        contentType = { _, _ -> MangaScreenItem.CHAPTER },
+    ) { index, item ->
         val haptic = LocalHapticFeedback.current
 
         when (item) {
@@ -758,6 +950,10 @@ private fun LazyListScope.sharedChapterItems(
             }
             is ChapterList.Item -> {
                 MangaChapterListItem(
+                    modifier = Modifier.groupedItem(
+                        isFirst = chapters.getOrNull(index - 1) !is ChapterList.Item,
+                        isLast = chapters.getOrNull(index + 1) !is ChapterList.Item,
+                    ),
                     title = if (manga.displayMode == Manga.CHAPTER_DISPLAY_NUMBER) {
                         stringResource(
                             MR.strings.display_mode_chapter,

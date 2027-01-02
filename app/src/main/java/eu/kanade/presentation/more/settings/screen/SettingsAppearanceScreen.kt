@@ -163,6 +163,10 @@ data object SettingsAppearanceScreen : SearchableSettings {
                     preference = uiPreferences.floatingNavigationBar,
                     title = stringResource(MR.strings.pref_floating_navigation_bar),
                 ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = uiPreferences.fullCoverEntryPage,
+                    title = stringResource(MR.strings.pref_full_cover_entry_page),
+                ),
                 Preference.PreferenceItem.ListPreference(
                     preference = uiPreferences.dateFormat,
                     entries = DateFormats

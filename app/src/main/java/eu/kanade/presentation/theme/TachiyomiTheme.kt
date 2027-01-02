@@ -5,6 +5,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
@@ -12,6 +13,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -93,6 +95,31 @@ private fun BaseTachiyomiTheme(
         typography = if (isExpressive) ExpressiveTypography else null,
     ) {
         CompositionLocalProvider(LocalExpressiveUi provides isExpressive, content = content)
+    }
+}
+
+/**
+ * Gives the Full cover entry page the buttons and cards it is made of in the Classic design too.
+ */
+@Composable
+fun FullCoverTheme(
+    enabled: Boolean,
+    content: @Composable () -> Unit,
+) {
+    if (!enabled) {
+        content()
+        return
+    }
+    val colorScheme = MaterialTheme.colorScheme
+    val hasHiddenContainers = colorScheme.surfaceContainerHigh == colorScheme.background
+    MaterialTheme(
+        colorScheme = if (hasHiddenContainers) {
+            colorScheme.withVisibleContainers(isDark = colorScheme.background.luminance() < 0.5f)
+        } else {
+            colorScheme
+        },
+    ) {
+        CompositionLocalProvider(LocalExpressiveUi provides true, content = content)
     }
 }
 
