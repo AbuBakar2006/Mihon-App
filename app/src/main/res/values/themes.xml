@@ -707,6 +707,38 @@
         <item name="colorSurfaceContainerLowest">@color/sunset_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Signal">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/signal_primary</item>
+        <item name="colorOnPrimary">@color/signal_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/signal_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/signal_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/signal_inversePrimary</item>
+        <item name="colorSecondary">@color/signal_secondary</item>
+        <item name="colorOnSecondary">@color/signal_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/signal_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/signal_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/signal_tertiary</item>
+        <item name="colorOnTertiary">@color/signal_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/signal_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/signal_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/signal_background</item>
+        <item name="colorOnBackground">@color/signal_onBackground</item>
+        <item name="colorSurface">@color/signal_surface</item>
+        <item name="colorOnSurface">@color/signal_onSurface</item>
+        <item name="colorSurfaceVariant">@color/signal_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/signal_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/signal_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/signal_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/signal_inverseOnSurface</item>
+        <item name="colorOutline">@color/signal_outline</item>
+        <item name="colorSurfaceContainer">@color/signal_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/signal_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/signal_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/signal_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/signal_surfaceContainerLowest</item>
+    </style>
+
     <!--== Nord Theme ==-->
     <style name="Theme.Tachiyomi.Nord">
         <!-- Theme Colors -->

@@ -34,6 +34,7 @@ import eu.kanade.presentation.theme.colorscheme.MonochromeColorScheme
 import eu.kanade.presentation.theme.colorscheme.NordColorScheme
 import eu.kanade.presentation.theme.colorscheme.PersimmonColorScheme
 import eu.kanade.presentation.theme.colorscheme.PlumColorScheme
+import eu.kanade.presentation.theme.colorscheme.SignalColorScheme
 import eu.kanade.presentation.theme.colorscheme.StrawberryColorScheme
 import eu.kanade.presentation.theme.colorscheme.SunsetColorScheme
 import eu.kanade.presentation.theme.colorscheme.TachiyomiColorScheme
@@ -220,4 +221,5 @@ private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.PLUM to PlumColorScheme,
     AppTheme.BENTO to BentoColorScheme,
     AppTheme.SUNSET to SunsetColorScheme,
+    AppTheme.SIGNAL to SignalColorScheme,
 )

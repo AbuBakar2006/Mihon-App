@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="signal_primary">#D0100A</color>
+    <color name="signal_onPrimary">#FFFFFF</color>
+    <color name="signal_primaryContainer">#0A0A0A</color>
+    <color name="signal_onPrimaryContainer">#FFFFFF</color>
+    <color name="signal_inversePrimary">#FF4C3F</color>
+    <color name="signal_secondary">#D0100A</color>
+    <color name="signal_onSecondary">#FFFFFF</color>
+    <color name="signal_secondaryContainer">#E4E4E4</color>
+    <color name="signal_onSecondaryContainer">#0A0A0A</color>
+    <color name="signal_tertiary">#0A0A0A</color>
+    <color name="signal_onTertiary">#FFFFFF</color>
+    <color name="signal_tertiaryContainer">#DEDEDE</color>
+    <color name="signal_onTertiaryContainer">#0A0A0A</color>
+    <color name="signal_background">#FFFFFF</color>
+    <color name="signal_onBackground">#0A0A0A</color>
+    <color name="signal_surface">#FFFFFF</color>
+    <color name="signal_onSurface">#0A0A0A</color>
+    <color name="signal_surfaceVariant">#F3F3F3</color>
+    <color name="signal_onSurfaceVariant">#555555</color>
+    <color name="signal_surfaceTint">#D0100A</color>
+    <color name="signal_inverseSurface">#0A0A0A</color>
+    <color name="signal_inverseOnSurface">#FFFFFF</color>
+    <color name="signal_outline">#767676</color>
+    <color name="signal_surfaceContainerLowest">#FFFFFF</color>
+    <color name="signal_surfaceContainerLow">#F8F8F8</color>
+    <color name="signal_surfaceContainer">#F3F3F3</color>
+    <color name="signal_surfaceContainerHigh">#E9E9E9</color>
+    <color name="signal_surfaceContainerHighest">#DEDEDE</color>
+</resources>
