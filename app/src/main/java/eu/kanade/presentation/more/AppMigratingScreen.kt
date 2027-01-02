@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.i18n.stringResource
 
 /**
@@ -34,7 +35,11 @@ fun AppMigratingScreen() {
             CircularProgressIndicator()
             Text(
                 text = stringResource(MR.strings.app_migrating_title),
-                style = MaterialTheme.typography.titleLarge,
+                style = if (LocalExpressiveUi.current) {
+                    MaterialTheme.typography.headlineSmall
+                } else {
+                    MaterialTheme.typography.titleLarge
+                },
                 textAlign = TextAlign.Center,
             )
             Text(
