@@ -62,6 +62,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.center
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -545,6 +546,9 @@ private fun NavigationSuiteItem(
 ) {
     val selected = tabNavigator.current == tab
     val options = tab.options(selected)
+    val highlightLabel = selected &&
+        LocalExpressiveUi.current &&
+        navigationSuiteType != NavigationSuiteType.WideNavigationRailExpanded
 
     NavigationSuiteItem(
         navigationSuiteType = navigationSuiteType,
@@ -559,6 +563,8 @@ private fun NavigationSuiteItem(
         label = {
             Text(
                 text = options.title,
+                color = if (highlightLabel) MaterialTheme.colorScheme.onSurface else Color.Unspecified,
+                fontWeight = if (highlightLabel) FontWeight.Bold else null,
                 style = MaterialTheme.typography.labelLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
