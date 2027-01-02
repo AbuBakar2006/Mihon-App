@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -59,6 +59,8 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 import sh.calvin.reorderable.rememberScroller
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.ListGroupHeader
+import tachiyomi.presentation.core.components.LocalExpressiveUi
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -157,10 +159,10 @@ fun DownloadQueueList(
                 }
             }
             if (!isSectionDragging) {
-                items(
+                itemsIndexed(
                     items = section.downloads,
-                    key = { it.key },
-                ) { download ->
+                    key = { _, it -> it.key },
+                ) { index, download ->
                     ReorderableItem(
                         state = reorderableState,
                         key = download.key,
@@ -178,7 +180,7 @@ fun DownloadQueueList(
                                 )
                             } else {
                                 Modifier
-                            },
+                            }.groupedItem(isFirst = index == 0, isLast = index == section.downloads.lastIndex),
                             canMoveToTop = download != firstDownload,
                             canMoveToBottom = download != lastDownload,
                             onDragStarted = {
@@ -458,7 +460,12 @@ private fun DownloadQueueItemMenu(
 // A neutral lifted surface while dragged, rather than Material's tertiaryContainer list tint
 @Composable
 private fun listItemContainerColor(isDragging: Boolean): Color {
-    return if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.background
+    return when {
+        isDragging -> MaterialTheme.colorScheme.surfaceContainerHigh
+        // The card of the row shows through
+        LocalExpressiveUi.current -> Color.Transparent
+        else -> MaterialTheme.colorScheme.background
+    }
 }
 
 @Composable
