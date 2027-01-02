@@ -50,6 +50,8 @@ class UiPreferences(
 
     val floatingNavigationBar: Preference<Boolean> = preferenceStore.getBoolean("pref_floating_navigation_bar", false)
 
+    val mangaCoverColors: Preference<Boolean> = preferenceStore.getBoolean("pref_manga_cover_colors", false)
+
     val imagesInDescription: Preference<Boolean> = preferenceStore.getBoolean("pref_render_images_description", true)
 
     companion object {
