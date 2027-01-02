@@ -20,6 +20,7 @@ enum class AppIcon(
     EXPRESSIVE(MR.strings.app_icon_expressive, R.mipmap.ic_launcher_expressive, "Expressive"),
     SPEECH_BUBBLE(MR.strings.app_icon_speech_bubble, R.mipmap.ic_launcher_speech_bubble, "SpeechBubble"),
     RED_SEAL(MR.strings.app_icon_red_seal, R.mipmap.ic_launcher_red_seal, "RedSeal"),
+    OUTLINE(MR.strings.app_icon_outline, R.mipmap.ic_launcher_outline, "Outline"),
     ;
 
     private fun getComponent(context: Context) =
