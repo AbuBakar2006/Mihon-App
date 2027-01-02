@@ -8,6 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.category.visualName
 import tachiyomi.domain.category.model.Category
+import tachiyomi.presentation.core.components.ConnectedTabRow
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.material.TabText
 
 @Composable
@@ -18,6 +20,21 @@ internal fun LibraryTabs(
     onTabItemClick: (Int) -> Unit,
 ) {
     val currentPageIndex = pagerState.currentPage.coerceAtMost(categories.lastIndex)
+    if (LocalExpressiveUi.current) {
+        ConnectedTabRow(
+            selectedTabIndex = currentPageIndex,
+            tabCount = categories.size,
+            onTabClick = onTabItemClick,
+            scrollable = true,
+        ) { index ->
+            TabText(
+                text = categories[index].visualName,
+                badgeCount = getItemCountForCategory(categories[index]),
+            )
+        }
+        return
+    }
+
     PrimaryScrollableTabRow(
         selectedTabIndex = currentPageIndex,
         edgePadding = 0.dp,
