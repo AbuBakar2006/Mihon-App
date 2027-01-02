@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amber_primary">#FFB800</color>
+    <color name="amber_onPrimary">#241700</color>
+    <color name="amber_primaryContainer">#FFB800</color>
+    <color name="amber_onPrimaryContainer">#241700</color>
+    <color name="amber_inversePrimary">#8C5C00</color>
+    <color name="amber_secondary">#FFB800</color>
+    <color name="amber_onSecondary">#241700</color>
+    <color name="amber_secondaryContainer">#8C5C00</color>
+    <color name="amber_onSecondaryContainer">#FFFFFF</color>
+    <color name="amber_tertiary">#7CE38B</color>
+    <color name="amber_onTertiary">#12120F</color>
+    <color name="amber_tertiaryContainer">#1E4426</color>
+    <color name="amber_onTertiaryContainer">#B9F0C0</color>
+    <color name="amber_background">#12120F</color>
+    <color name="amber_onBackground">#FFF3CF</color>
+    <color name="amber_surface">#12120F</color>
+    <color name="amber_onSurface">#FFF3CF</color>
+    <color name="amber_surfaceVariant">#1C1C17</color>
+    <color name="amber_onSurfaceVariant">#A79F86</color>
+    <color name="amber_surfaceTint">#FFB800</color>
+    <color name="amber_inverseSurface">#FFF3CF</color>
+    <color name="amber_inverseOnSurface">#12120F</color>
+    <color name="amber_outline">#7F7862</color>
+    <color name="amber_surfaceContainerLowest">#0D0D0A</color>
+    <color name="amber_surfaceContainerLow">#171713</color>
+    <color name="amber_surfaceContainer">#1C1C17</color>
+    <color name="amber_surfaceContainerHigh">#2A2A24</color>
+    <color name="amber_surfaceContainerHighest">#34342B</color>
+</resources>

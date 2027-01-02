@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import eu.kanade.domain.ui.model.AppDesign
 import eu.kanade.domain.ui.model.AppTheme
+import eu.kanade.presentation.theme.colorscheme.AmberColorScheme
 import eu.kanade.presentation.theme.colorscheme.AmoledSurfaceContainer
 import eu.kanade.presentation.theme.colorscheme.BaseColorScheme
 import eu.kanade.presentation.theme.colorscheme.BentoColorScheme
@@ -219,6 +220,7 @@ private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.PERSIMMON to PersimmonColorScheme,
     AppTheme.EMBER to EmberColorScheme,
     AppTheme.YUZU to YuzuColorScheme,
+    AppTheme.AMBER to AmberColorScheme,
     AppTheme.MATCHA to MatchaColorScheme,
     AppTheme.PLUM to PlumColorScheme,
     AppTheme.BENTO to BentoColorScheme,

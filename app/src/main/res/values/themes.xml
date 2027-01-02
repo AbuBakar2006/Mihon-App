@@ -611,6 +611,38 @@
         <item name="colorSurfaceContainerLowest">@color/yuzu_surfaceContainerLowest</item>
     </style>
 
+    <style name="Theme.Tachiyomi.Amber">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/amber_primary</item>
+        <item name="colorOnPrimary">@color/amber_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/amber_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/amber_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/amber_inversePrimary</item>
+        <item name="colorSecondary">@color/amber_secondary</item>
+        <item name="colorOnSecondary">@color/amber_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/amber_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/amber_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/amber_tertiary</item>
+        <item name="colorOnTertiary">@color/amber_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/amber_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/amber_onTertiaryContainer</item>
+        <item name="android:colorBackground">@color/amber_background</item>
+        <item name="colorOnBackground">@color/amber_onBackground</item>
+        <item name="colorSurface">@color/amber_surface</item>
+        <item name="colorOnSurface">@color/amber_onSurface</item>
+        <item name="colorSurfaceVariant">@color/amber_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/amber_onSurfaceVariant</item>
+        <item name="elevationOverlayColor">@color/amber_surfaceTint</item>
+        <item name="colorSurfaceInverse">@color/amber_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/amber_inverseOnSurface</item>
+        <item name="colorOutline">@color/amber_outline</item>
+        <item name="colorSurfaceContainer">@color/amber_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/amber_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/amber_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLow">@color/amber_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerLowest">@color/amber_surfaceContainerLowest</item>
+    </style>
+
     <style name="Theme.Tachiyomi.Matcha">
         <!-- Theme Colors -->
         <item name="colorPrimary">@color/matcha_primary</item>
