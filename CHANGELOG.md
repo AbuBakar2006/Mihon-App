@@ -50,6 +50,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Add an option to color the page of an entry to match its cover (Settings → Appearance → Cover theme) ([@AbuBakar2006](https://github.com/AbuBakar2006))
 - Add the themes Ink, Persimmon, Yuzu, Matcha, Plum, Bento, Sunset and Signal ([@AbuBakar2006](https://github.com/AbuBakar2006))
   - Add variants of some themes: Ember for Persimmon, Amber for Yuzu, Sky for Tidal Wave, Jade for Matcha and Cinema for Ink ([@AbuBakar2006](https://github.com/AbuBakar2006))
+- Add Banners, a library display mode that shows entries as wide covers with the title on them (Library → Filter → Display) ([@AbuBakar2006](https://github.com/AbuBakar2006))
 - Add an Expressive design with bigger titles and lists grouped into cards (Settings → Appearance → Design) ([@AbuBakar2006](https://github.com/AbuBakar2006))
 - Add an option to show the cover of an entry across the top of its page (Settings → Appearance → Full cover entry page) ([@AbuBakar2006](https://github.com/AbuBakar2006))
 - Add more app icons to choose from (Settings → Appearance → App icon) ([@AbuBakar2006](https://github.com/AbuBakar2006))

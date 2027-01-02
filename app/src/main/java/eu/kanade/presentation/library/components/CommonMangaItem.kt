@@ -1,6 +1,7 @@
 package eu.kanade.presentation.library.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,7 +26,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -32,12 +39,17 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import eu.kanade.presentation.manga.components.MangaCover
+import mihon.icons.custommaterialsymbols.CustomMaterialSymbols
+import mihon.icons.custommaterialsymbols.rounded.CoverMissing
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.roundedfilled.PlayArrow
 import tachiyomi.i18n.MR
@@ -64,6 +76,8 @@ private val ContinueReadingButtonGridPadding = 6.dp
 private val ContinueReadingButtonListSpacing = 8.dp
 
 private const val GRID_SELECTED_COVER_ALPHA = 0.76f
+
+private val BannerShadeEdge = 30.dp
 
 /**
  * Layout of grid list item with title overlaying the cover.
@@ -379,20 +393,158 @@ fun MangaListItem(
     }
 }
 
+/**
+ * Layout of a wide item, filled by the cover with the title on it.
+ */
+@Composable
+fun MangaBannerItem(
+    coverData: MangaCoverModel,
+    title: String,
+    author: String?,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    isSelected: Boolean = false,
+    coverBadgeStart: @Composable RowScope.() -> Unit,
+    coverBadgeEnd: @Composable RowScope.() -> Unit,
+    onClickContinueReading: (() -> Unit)? = null,
+) {
+    val colorScheme = MaterialTheme.colorScheme
+    val shape = MaterialTheme.shapes.large
+    var isCoverMissing by remember(coverData) { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 112.dp)
+            .clip(shape)
+            .background(colorScheme.surfaceContainer)
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick,
+            )
+            .then(if (isSelected) Modifier.border(3.dp, colorScheme.secondary, shape) else Modifier),
+    ) {
+        AsyncImage(
+            model = coverData,
+            contentDescription = null,
+            modifier = Modifier.matchParentSize(),
+            onError = { isCoverMissing = true },
+            // A little above the middle, where faces usually are
+            alignment = BiasAlignment(horizontalBias = 0f, verticalBias = -0.2f),
+            contentScale = ContentScale.Crop,
+        )
+        if (isCoverMissing) {
+            Icon(
+                imageVector = CustomMaterialSymbols.Rounded.CoverMissing,
+                contentDescription = null,
+                modifier = Modifier
+                    .size(36.dp)
+                    .align(Alignment.Center),
+                tint = colorScheme.onSurfaceVariant,
+            )
+        }
+        if (isSelected) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .background(colorScheme.secondary.copy(alpha = 0.45f)),
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomStart)
+                .then(if (isCoverMissing) Modifier else Modifier.bannerTextShade())
+                .padding(
+                    start = 16.dp,
+                    top = BannerShadeEdge,
+                    end = if (onClickContinueReading != null) 60.dp else 16.dp,
+                    bottom = 10.dp,
+                ),
+        ) {
+            Text(
+                text = title,
+                color = if (isCoverMissing) colorScheme.onSurface else Color.White,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                lineHeight = 23.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.titleLarge,
+            )
+            if (!author.isNullOrBlank()) {
+                Text(
+                    text = author,
+                    color = if (isCoverMissing) colorScheme.onSurfaceVariant else Color.White,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+
+        BadgeGroup(
+            modifier = Modifier
+                .padding(horizontal = 12.dp, vertical = 10.dp)
+                .align(Alignment.TopStart),
+            content = coverBadgeStart,
+        )
+        BadgeGroup(
+            modifier = Modifier
+                .padding(horizontal = 12.dp, vertical = 10.dp)
+                .align(Alignment.TopEnd),
+            content = coverBadgeEnd,
+        )
+
+        if (onClickContinueReading != null) {
+            ContinueReadingButton(
+                size = ContinueReadingButtonSizeLarge,
+                iconSize = ContinueReadingButtonIconSizeLarge,
+                onClick = onClickContinueReading,
+                modifier = Modifier
+                    .padding(12.dp)
+                    .align(Alignment.BottomEnd),
+                containerColor = colorScheme.primary,
+                contentColor = colorScheme.onPrimary,
+            )
+        }
+    }
+}
+
+/**
+ * Keeps white text readable on any cover, with a soft edge above the text.
+ */
+private fun Modifier.bannerTextShade() = drawBehind {
+    val edge = BannerShadeEdge.toPx() / size.height
+    drawRect(
+        Brush.verticalGradient(
+            0f to Color.Transparent,
+            edge * 0.35f to Color.Black.copy(alpha = 0.14f),
+            edge * 0.75f to Color.Black.copy(alpha = 0.42f),
+            edge to Color.Black.copy(alpha = 0.58f),
+            1f to Color.Black.copy(alpha = 0.78f),
+        ),
+    )
+}
+
 @Composable
 private fun ContinueReadingButton(
     size: Dp,
     iconSize: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    containerColor: Color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f),
+    contentColor: Color = contentColorFor(MaterialTheme.colorScheme.primaryContainer),
 ) {
     Box(modifier = modifier) {
         FilledIconButton(
             onClick = onClick,
             shape = MaterialTheme.shapes.small,
             colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f),
-                contentColor = contentColorFor(MaterialTheme.colorScheme.primaryContainer),
+                containerColor = containerColor,
+                contentColor = contentColor,
             ),
             modifier = Modifier.size(size),
         ) {

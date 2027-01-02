@@ -11,9 +11,16 @@ class LibraryFlagsTest {
 
     @Test
     fun `Check the amount of flags`() {
-        LibraryDisplayMode.values.size shouldBe 4
+        LibraryDisplayMode.values.size shouldBe 5
         LibrarySort.types.size shouldBe 10
         LibrarySort.directions.size shouldBe 2
+    }
+
+    @Test
+    fun `Display modes are restored after saving`() {
+        LibraryDisplayMode.values.forEach {
+            LibraryDisplayMode.deserialize(it.serialize()) shouldBe it
+        }
     }
 
     @Test
