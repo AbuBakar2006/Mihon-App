@@ -22,6 +22,7 @@ import eu.kanade.tachiyomi.util.system.launchOrToast
 import kotlinx.coroutines.flow.collectLatest
 import mihon.app.di.appGraph
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.material.Button
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
@@ -42,35 +43,41 @@ internal class StorageStep : OnboardingStep {
         val pickStorageLocation = SettingsDataScreen.storageLocationPicker(storagePref)
 
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(if (LocalExpressiveUi.current) 0.dp else 16.dp),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
         ) {
-            Text(
-                stringResource(
-                    MR.strings.onboarding_storage_info,
-                    stringResource(MR.strings.app_name),
-                    SettingsDataScreen.storageLocationText(storagePref),
-                ),
-            )
+            OnboardingSection {
+                Text(
+                    stringResource(
+                        MR.strings.onboarding_storage_info,
+                        stringResource(MR.strings.app_name),
+                        SettingsDataScreen.storageLocationText(storagePref),
+                    ),
+                )
 
-            Button(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = { pickStorageLocation.launchOrToast(context, null) },
-            ) {
-                Text(stringResource(MR.strings.onboarding_storage_action_select))
+                Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { pickStorageLocation.launchOrToast(context, null) },
+                ) {
+                    Text(stringResource(MR.strings.onboarding_storage_action_select))
+                }
             }
 
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp),
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
+            if (!LocalExpressiveUi.current) {
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 8.dp),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
 
-            Text(stringResource(MR.strings.onboarding_storage_help_info, stringResource(MR.strings.app_name)))
-            Button(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = { handler.openUri(SettingsDataScreen.HELP_URL) },
-            ) {
-                Text(stringResource(MR.strings.onboarding_storage_help_action))
+            OnboardingSection {
+                Text(stringResource(MR.strings.onboarding_storage_help_info, stringResource(MR.strings.app_name)))
+                Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { handler.openUri(SettingsDataScreen.HELP_URL) },
+                ) {
+                    Text(stringResource(MR.strings.onboarding_storage_help_action))
+                }
             }
         }
 

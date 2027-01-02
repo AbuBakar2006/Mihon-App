@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -29,28 +30,34 @@ internal class GuidesStep(
         val handler = LocalUriHandler.current
 
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(if (LocalExpressiveUi.current) 0.dp else 16.dp),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
         ) {
-            Text(stringResource(MR.strings.onboarding_guides_new_user, stringResource(MR.strings.app_name)))
-            Button(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = { handler.openUri(GETTING_STARTED_URL) },
-            ) {
-                Text(stringResource(MR.strings.getting_started_guide))
+            OnboardingSection {
+                Text(stringResource(MR.strings.onboarding_guides_new_user, stringResource(MR.strings.app_name)))
+                Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { handler.openUri(GETTING_STARTED_URL) },
+                ) {
+                    Text(stringResource(MR.strings.getting_started_guide))
+                }
             }
 
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp),
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
+            if (!LocalExpressiveUi.current) {
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 8.dp),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
 
-            Text(stringResource(MR.strings.onboarding_guides_returning_user, stringResource(MR.strings.app_name)))
-            Button(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = onRestoreBackup,
-            ) {
-                Text(stringResource(MR.strings.pref_restore_backup))
+            OnboardingSection {
+                Text(stringResource(MR.strings.onboarding_guides_returning_user, stringResource(MR.strings.app_name)))
+                Button(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = onRestoreBackup,
+                ) {
+                    Text(stringResource(MR.strings.pref_restore_backup))
+                }
             }
         }
     }

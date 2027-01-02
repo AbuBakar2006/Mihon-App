@@ -10,6 +10,8 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -42,6 +44,8 @@ import mihon.app.di.appGraph
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Check
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.LocalExpressiveUi
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
 import tachiyomi.presentation.core.util.secondaryItemAlpha
@@ -82,6 +86,7 @@ internal class PermissionStep : OnboardingStep {
 
         Column {
             PermissionCheckbox(
+                modifier = Modifier.groupedItem(isFirst = true, isLast = false, horizontalPadding = 0.dp),
                 title = stringResource(MR.strings.onboarding_permission_install_apps),
                 subtitle = stringResource(MR.strings.onboarding_permission_install_apps_description),
                 granted = installGranted,
@@ -98,6 +103,7 @@ internal class PermissionStep : OnboardingStep {
                     },
                 )
                 PermissionCheckbox(
+                    modifier = Modifier.groupedItem(isFirst = false, isLast = false, horizontalPadding = 0.dp),
                     title = stringResource(MR.strings.onboarding_permission_notifications),
                     subtitle = stringResource(MR.strings.onboarding_permission_notifications_description),
                     granted = notificationGranted,
@@ -106,6 +112,7 @@ internal class PermissionStep : OnboardingStep {
             }
 
             PermissionCheckbox(
+                modifier = Modifier.groupedItem(isFirst = false, isLast = true, horizontalPadding = 0.dp),
                 title = stringResource(MR.strings.onboarding_permission_ignore_battery_opts),
                 subtitle = stringResource(MR.strings.onboarding_permission_ignore_battery_opts_description),
                 granted = batteryGranted,
@@ -120,14 +127,19 @@ internal class PermissionStep : OnboardingStep {
 
             if (!telemetryIncluded) return@Column
 
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
+            if (LocalExpressiveUi.current) {
+                Spacer(modifier = Modifier.height(12.dp))
+            } else {
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
 
             val crashlyticsPref = privacyPreferences.crashlytics
             val crashlytics by crashlyticsPref.collectAsState()
             PermissionSwitch(
+                modifier = Modifier.groupedItem(isFirst = true, isLast = false, horizontalPadding = 0.dp),
                 title = stringResource(MR.strings.onboarding_permission_crashlytics),
                 subtitle = stringResource(MR.strings.onboarding_permission_crashlytics_description),
                 granted = crashlytics,
@@ -137,6 +149,7 @@ internal class PermissionStep : OnboardingStep {
             val analyticsPref = privacyPreferences.analytics
             val analytics by analyticsPref.collectAsState()
             PermissionSwitch(
+                modifier = Modifier.groupedItem(isFirst = false, isLast = true, horizontalPadding = 0.dp),
                 title = stringResource(MR.strings.onboarding_permission_analytics),
                 subtitle = stringResource(MR.strings.onboarding_permission_analytics_description),
                 granted = analytics,
